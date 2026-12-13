@@ -8,7 +8,8 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $activeProfiles=@(($Profiles -join ',').Split(',')|ForEach-Object {$_.Trim()})
-if(@($activeProfiles|Where-Object {$_ -notin @('lite','full','desktop')}).Count -or ($activeProfiles -contains 'lite' -and $activeProfiles.Count -gt 1) -or ($activeProfiles -contains 'desktop' -and $activeProfiles -notcontains 'full')){throw 'Use lite, full or full,desktop'}
+if(@($activeProfiles|Where-Object {$_ -notin @('lite','full','desktop','home-pc')}).Count -or ($activeProfiles -contains 'lite' -and $activeProfiles.Count -gt 1) -or ($activeProfiles -contains 'desktop' -and $activeProfiles -notcontains 'full')){throw 'Use lite, full or full,desktop with optional home-pc on full'}
+if($activeProfiles -contains 'home-pc' -and $activeProfiles -notcontains 'full'){throw 'home-pc requires full'}
 $desktop=$activeProfiles -contains 'desktop'
 
 # The explicit -Profiles argument owns the plan; inherited environment is only

@@ -1,0 +1,8 @@
+{{- $profiles := splitList "," (env "CHEZMOI_PROFILES") -}}
+{{- if and (eq .chezmoi.os "windows") (has "home-pc" $profiles) (has "full" $profiles) }}
+@echo off
+{{ $vault := joinPath .chezmoi.sourceDir "provision/windows/home-pc.age.json" -}}
+{{ if stat $vault }}rem {{ include "provision/windows/home-pc.age.json" | sha256sum }}{{ end }}
+python -I -B "{{ .chezmoi.sourceDir }}/provision/windows/home_pc.py" restore
+exit /b %errorlevel%
+{{ end -}}
