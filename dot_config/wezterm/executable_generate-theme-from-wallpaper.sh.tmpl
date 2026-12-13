@@ -1,8 +1,24 @@
 #!/bin/sh
 
 set -eu
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+{{- if eq .chezmoi.os "linux" }}
+# WSL installations with the shared adapter use the same transaction as the picker.
+if [ -L "$HOME/.config/wezterm/terminal-sync" ] && command -v python.exe >/dev/null 2>&1; then
+    adapter="$(dirname "$(readlink -f "$HOME/.config/wezterm/terminal-sync")")/terminal_theme.py"
+    if [ -f "$adapter" ]; then
+        exec python.exe -I "$(wslpath -w "$adapter")" --generate
+    fi
+fi
+{{- end }}
 
 wezterm_dir="$HOME/.config/wezterm"
+{{- if eq .chezmoi.os "windows" }}
+# TERMINAL_STAGE_V1: run inside Ubuntu with a private staging directory.
+[ "$#" -eq 1 ] || exit 2
+wezterm_dir="$(wslpath -u "$1")"
+[ -d "$wezterm_dir" ] || exit 2
+{{- end }}
 active_scheme_file="$wezterm_dir/active_scheme.toml"
 generated_theme_file="$wezterm_dir/themes/generated.toml"
 generated_palette_file="$wezterm_dir/generated_palette.json"
@@ -154,8 +170,7 @@ if [ -z "$wallpaper_path" ]; then
 	fi
 	exit 1
 fi
-{{- else if eq .chezmoi.os "linux" }}
-windows_wezterm_dir="/mnt/c/Users/$USER/.config/wezterm"
+{{- else if or (eq .chezmoi.os "linux") (eq .chezmoi.os "windows") }}
 
 if ! uname -r | grep -qi "microsoft"; then
 	echo "wallpaper generation is only supported from WSL on this Linux setup" >&2
@@ -163,16 +178,19 @@ if ! uname -r | grep -qi "microsoft"; then
 fi
 
 require_cmd powershell.exe
-wallpaper_win="$(powershell.exe -NoProfile -Command "(Get-ItemProperty 'HKCU:\\Control Panel\\Desktop').WallPaper" | tr -d '\r')"
+wallpaper_win="$(powershell.exe -NoProfile -NonInteractive -Command "(Get-ItemProperty 'HKCU:\\Control Panel\\Desktop').WallPaper" </dev/null | tr -d '\r')"
 
 if [ -z "$wallpaper_win" ]; then
 	echo "failed to detect Windows wallpaper" >&2
 	exit 1
 fi
 
-drive_letter="$(printf '%s' "$wallpaper_win" | cut -c1 | tr '[:upper:]' '[:lower:]')"
-wallpaper_rel="$(printf '%s' "$wallpaper_win" | cut -c3- | sed 's#\\#/#g')"
-wallpaper_path="/mnt/$drive_letter$wallpaper_rel"
+wallpaper_path="$(wslpath -u "$wallpaper_win")"
+{{- if eq .chezmoi.os "linux" }}
+windows_home="$(powershell.exe -NoProfile -NonInteractive -Command '$env:USERPROFILE' </dev/null | tr -d '\r')"
+[ -n "$windows_home" ] || exit 1
+windows_wezterm_dir="$(wslpath -u "$windows_home")/.config/wezterm"
+{{- end }}
 {{- else }}
 echo "wallpaper generation is not supported on {{ .chezmoi.os }}" >&2
 exit 1
@@ -309,7 +327,7 @@ printf 'theme = "generated"\n' >"$active_scheme_file"
 printf 'generated\n' >"$wezterm_dir/theme"
 
 {{- if eq .chezmoi.os "linux" }}
-if [ -d "/mnt/c/Users/$USER" ]; then
+if [ -d "$windows_wezterm_dir" ]; then
 	mkdir -p "$windows_wezterm_dir/themes"
 	cp -f "$generated_theme_file" "$windows_wezterm_dir/themes/generated.toml"
 	cp -f "$generated_palette_file" "$windows_wezterm_dir/generated_palette.json"
