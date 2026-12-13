@@ -14,7 +14,9 @@ sys.dont_write_bytecode = True
 import terminal_theme as theme
 
 BASE = "bf3140e0772b8bb093b594811817070ba9a6ce0b"
+TAB = "dot_config/wezterm/executable_tab_bar.lua"
 FILES = {
+    TAB: ".config/wezterm/tab_bar.lua",
     "dot_config/wezterm/executable_theme.lua.tmpl": ".config/wezterm/theme.lua",
     "dot_config/wezterm/executable_generate-theme-from-wallpaper.sh.tmpl": ".config/wezterm/generate-theme-from-wallpaper.sh",
     "dot_config/wezterm/terminal_theme.py": ".config/wezterm/terminal_theme.py",
@@ -78,11 +80,19 @@ def install(home, source, fixture=False, check=False):
         print("Already current:", name)
         return
     backup = home / ".cache/terminal-themes-v1/windows.json"
-    if backup.exists():
-        raise RuntimeError(f"Existing installation differs. Review {backup} before upgrading.")
+    saved = theme.read(backup)
+    previous = json.loads(saved) if saved else {}
+    if saved:
+        # A v1 install may have changed themes or had settings rewritten by WT.
+        # Apply only this upgrade. Do not reapply the original Windows settings.
+        upgrade = {source / TAB, home / FILES[TAB]}
+        changes = {p:v for p,v in changes.items() if p in upgrade}
+        if not changes:
+            print("Windows welcome adapter already current")
+            return
     manifest = {str(path): [base64.b64encode(old).decode() if old is not None else None,
                             fingerprint(new)] for path, (old,new) in changes.items()}
-    theme.commit({backup: (None, theme.encode(manifest)), **changes})
+    theme.commit({backup: (saved, theme.encode({**previous, **manifest})), **changes})
     print("Windows installed:", name)
 
 
@@ -107,64 +117,18 @@ def undo(home, source):
     print("Windows restored")
 
 
-WSL = r'''
-from pathlib import Path
-import hashlib, subprocess as sp, json, sys, base64
-home = Path.home()
-src = Path(sp.check_output(["chezmoi","source-path"],text=True).strip())
-wt = home / ".config/wezterm"
-shared = wt / "terminal-sync"
-backup = home / ".cache/terminal-themes-v1/wsl.json"
-payload = json.load(sys.stdin)
-target = Path(sp.check_output(["wslpath","-u",payload["shared"]],text=True).strip())
-paths = [src / "dot_zshrc.tmpl",home / ".zshrc",src / "nvim-full/lua/config/theme_sync.lua"]
-def digest(b):return hashlib.sha256(b).hexdigest()
-if payload["undo"]:
-    if not backup.exists():sys.exit(0)
-    state=json.loads(backup.read_bytes())
-    if [digest(p.read_bytes()) for p in paths] != state["after"]:
-        raise SystemExit("WSL files changed. Keep local edits.")
-    for p,data in zip(paths,state["before"]):p.write_bytes(base64.b64decode(data))
-    if state["linked"] and shared.is_symlink() and shared.readlink()==target:shared.unlink()
-    backup.unlink()
-    sys.exit(0)
-if not (target/"roles.txt").is_file():raise SystemExit("Missing Windows palette")
-if shared.is_symlink() and shared.readlink()!=target or shared.exists() and not shared.is_symlink():
-    raise SystemExit("Keep existing WSL terminal-sync path")
-if backup.exists():
-    if [digest(p.read_bytes()) for p in paths] == json.loads(backup.read_bytes())["after"]:
-        print("WSL already current")
-        sys.exit(0)
-    raise SystemExit("WSL has local changes")
-if paths[1].is_symlink():raise SystemExit("WSL .zshrc is a symlink, check first")
-before=[p.read_bytes() for p in paths]
-for b in before[:2]:
-    if b.decode().strip() not in (payload["zold"].strip(),payload["znew"].strip()):
-        raise SystemExit("Local .zshrc edits preserved")
-lua=before[2].decode()
-for old,new in payload["edits"]:
-    if new not in lua:
-        if lua.count(old)!=1:raise SystemExit("Unrecognized theme_sync.lua")
-        lua=lua.replace(old,new,1)
-after=[payload["znew"].encode()]*2+[lua.encode()]
-sp.run(["zsh","-n"],input=after[1],check=True)
-sp.run(["chezmoi","diff","--",str(paths[1])],stdout=sp.DEVNULL,check=True)
-wt.mkdir(parents=True,exist_ok=True)
-backup.parent.mkdir(parents=True,exist_ok=True)
-linked=not shared.is_symlink()
-backup.write_text(json.dumps(dict(before=[base64.b64encode(b).decode() for b in before],
-                                 after=[digest(b) for b in after],linked=linked)))
-try:
-    if linked:shared.symlink_to(target)
-    for p,b in zip(paths,after):p.write_bytes(b)
-    sp.run(["chezmoi","verify","--",str(paths[1])],check=True)
-except BaseException:
-    for p,b in zip(paths,before):p.write_bytes(b)
-    if linked and shared.is_symlink() and shared.readlink()==target:shared.unlink()
-    backup.unlink()
-    raise
-print("WSL installed. If oh-my-posh is missing, Spaceship remains active.")
-'''
+WSL = (Path(__file__).with_name("terminal_wsl.py")).read_text(encoding="utf8")
+PROBE = """
+local sync=require("config.theme_sync")
+local selected=sync.current()
+local state=vim.json.decode(table.concat(vim.fn.readfile(vim.fn.expand("~/.config/wezterm/terminal-sync/editor.json"))))
+local function bg(name) return vim.api.nvim_get_hl(0,{name=name,link=false}).bg end
+print("NVIM",vim.g.colors_name,selected.wezterm_theme,selected.palette.base,"WhichKey",bg("WhichKeyNormal"),"Picker",bg("SnacksPickerNormal"))
+assert(selected.wezterm_theme==state.theme and selected.palette.base==state.palette.base,"palette mismatch")
+assert(vim.g.colors_name and vim.g.colors_name:find("catppuccin"),"active colorscheme mismatch")
+assert(bg("WhichKeyNormal") and not bg("Normal") and not bg("SnacksPickerNormal"),"panel mismatch")
+print("WSL Neovim OK")
+""".replace("\n"," ")
 
 
 def wsl(home, reverse):
@@ -179,11 +143,16 @@ def wsl(home, reverse):
             edits.append([old + "\n", new[i:j]])
         else:
             edits.append([old, new[i:j+len(old)]])
-    data = dict(undo=reverse, shared=str(home / ".config/wezterm/terminal-sync"), edits=edits,
-                zold=base(ZSH).decode(), znew=(ROOT / ZSH).read_text(encoding="utf8"))
+    edits.append(["\nreturn M\n", "\n"+new[new.index("-- Terminal Themes:"):]])
+    mode = (ROOT / NVIM).with_name("background_mode.lua").read_text(encoding="utf8")
+    mark = "function M.backdrop(overrides)\n"
+    modules = {"theme_sync.lua":edits, "background_mode.lua":[
+        [mark,mode[mode.index(mark):mode.index("  local defaults =", mode.index(mark))]]]}
+    data = dict(undo=reverse, shared=str(home / ".config/wezterm/terminal-sync"), modules=modules,
+                probe=PROBE, znew=(ROOT / ZSH).read_text(encoding="utf8"))
     # Send program and data as stdin, keeping shell quoting independent of paths.
     program = "import io,sys\nsys.stdin=io.StringIO(" + repr(json.dumps(data)) + ")\n" + WSL
-    sp.run(["wsl.exe","-d","Ubuntu","--","python3","-"], input=program.encode(), check=True, timeout=60)
+    sp.run(["wsl.exe","-d","Ubuntu","--","python3","-"], input=program.encode(), check=True, timeout=90)
 
 
 if __name__ == "__main__":
