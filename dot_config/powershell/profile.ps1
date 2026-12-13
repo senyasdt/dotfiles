@@ -172,7 +172,10 @@ if (Test-Path -LiteralPath $doctorScript) {
 
 function Show-WorkstationInfo {
     $art = Join-Path $HOME '.config/fastfetch/frieren.six'
-    if (!$env:WT_SESSION -or [Console]::IsOutputRedirected -or $env:TERM_PROGRAM -eq 'vscode' -or !(Test-Path -LiteralPath $art)) {
+    # A directly launched pwsh can be hosted by Terminal without WT_SESSION.
+    $directConsole = $Host.Name -eq 'ConsoleHost' -and $Host.UI.SupportsVirtualTerminal -and
+        !$env:TERM_PROGRAM -and !$env:SSH_CONNECTION -and !$env:ConEmuPID -and !$env:ANSICON
+    if ((!$env:WT_SESSION -and !$directConsole) -or [Console]::IsOutputRedirected -or $env:TERM_PROGRAM -eq 'vscode' -or !(Test-Path -LiteralPath $art)) {
         fastfetch
         return
     }
@@ -180,12 +183,13 @@ function Show-WorkstationInfo {
         fastfetch --logo-type none
         return
     }
-    # Pre-encoded transparent SIXEL for the 10 pt Windows Terminal profile.
-    # Restore the cursor before Fastfetch writes the system information.
+    # Fastfetch fills the left margin with spaces. Paint only after those writes.
+    # The managed config emits 13 rows including the trailing two blank rows.
+    fastfetch --logo-type data --logo ' ' --logo-padding-top 0 --logo-padding-right 27
+    if ($LASTEXITCODE -ne 0) { return }
     $esc = [char]27
     $image = [IO.File]::ReadAllText($art)
-    [Console]::Write("${esc}7$image${esc}8")
-    fastfetch --logo-type data --logo ' ' --logo-padding-top 0 --logo-padding-right 27
+    [Console]::Write("${esc}7${esc}[13A${esc}[1G$image${esc}8")
 }
 
 Clear-Host
