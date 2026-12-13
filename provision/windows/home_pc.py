@@ -173,13 +173,22 @@ def restore(raw):
             print("Restored:", path.name)
 
 
+def configured_hosts():
+    hosts = ["dell", "git@github.com"]
+    path = SSH / "config"
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            fields = line.split("#", 1)[0].split()
+            if len(fields) >= 2 and fields[0].lower() == "host":
+                alias = fields[1]
+                if re.fullmatch(r"pi|openwrt|vpn-[a-z0-9-]+", alias) and alias not in hosts:
+                    hosts.append(alias)
+    return hosts
+
+
 def audit():
-    for host in ("dell", "git@github.com", "vpn-experimental", "vpn-nl-test"):
-        config = sp.check_output(["ssh", "-G", host], stderr=sp.DEVNULL)
-        if host.startswith("vpn-") and ("hostname " + host).encode() in config.splitlines():
-            print(host, "missing alias")
-            continue
-        result = sp.run(["ssh", *OPTIONS, "-T", host, "hostname"] if "@" not in host
+    for host in configured_hosts():
+        result = sp.run(["ssh", *OPTIONS, "-T", host, "cat /proc/sys/kernel/hostname"] if "@" not in host
                         else ["ssh", *OPTIONS, "-T", host], capture_output=True)
         ok = result.returncode == 0 or (host == "git@github.com" and
                                         b"successfully authenticated" in result.stderr)
