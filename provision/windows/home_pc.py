@@ -15,7 +15,9 @@ VAULT = HERE / "home-pc.age.json"
 SSH = Path.home() / ".ssh"
 FILES = ("config", "known_hosts", "known_hosts_dell", "vpn_known_hosts",
          "id_ed25519", "id_ed25519.pub", "id_ed25519_dell_homepc",
-         "id_ed25519_dell_homepc.pub", "known_hosts_home_pc")
+         "id_ed25519_dell_homepc.pub", "known_hosts_home_pc",
+         "id_ed25519_lan_homepc", "id_ed25519_lan_homepc.pub",
+         "id_ed25519_vpn", "id_ed25519_vpn.pub")
 OPTIONS = ["-oBatchMode=yes", "-oStrictHostKeyChecking=yes",
            "-oUpdateHostKeys=no", "-oConnectTimeout=5", "-oForwardAgent=no",
            "-oClearAllForwardings=yes", "-oPermitLocalCommand=no"]
@@ -42,6 +44,10 @@ def snapshot():
     for name in ("id_ed25519", "id_ed25519_dell_homepc"):
         if not data.get(name) or not data.get(name + ".pub"):
             raise SystemExit("Missing SSH pair: " + name)
+    for name in ("id_ed25519_lan_homepc", "id_ed25519_vpn"):
+        if (name in data or name + ".pub" in data) and not (
+                data.get(name) and data.get(name + ".pub")):
+            raise SystemExit("Incomplete SSH pair: " + name)
     return json.dumps(data, sort_keys=True).encode()
 
 
@@ -186,7 +192,7 @@ def audit():
                 print("WSL alias:", alias)
     for target in ("root@192.168.1.1", "raspi@192.168.1.132"):
         test = sp.run([wsl, "-e", "ssh", "-F", "/dev/null", *OPTIONS,
-                       target, "hostname"], capture_output=True)
+                       target, "cat /proc/sys/kernel/hostname"], capture_output=True)
         if not test.returncode:
             print(target, "WSL default login OK")
             continue
