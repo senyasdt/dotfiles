@@ -11,6 +11,8 @@ Oh My Posh, Fastfetch, fzf, zoxide, posh-git, Terminal-Icons и PSFzf.
 Если выполнение локальных профилей заблокировано, проверь
 `Get-ExecutionPolicy -List` для своей учётной записи.
 
+В Windows Terminal оба профиля PowerShell используют акрил с непрозрачностью 60% без обоев. В палитре Ctrl+Shift+P ищи Opacity для смены уровня с шагом 5%. Портрет остаётся только в приветствии.
+
 Оба профиля из Documents загружают `~/.config/powershell/profile.ps1`.
 Портрет в `~/.config/fastfetch/frieren.six` подготовлен из
 `frieren-flowers.png` для Windows Terminal с SIXEL и шрифтом 10 пт.

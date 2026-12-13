@@ -2,7 +2,21 @@
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
     "startupActions": "new-tab pwsh.exe -NoLogo -NoExit -Command Show-WorkstationInfo",
-    "actions": [],
+    "actions": [
+        {"id":"ColdGrey.Opacity.Set60","name":"Opacity | 60% (WezTerm)","command":{"action":"adjustOpacity","relative":false,"opacity":60}},
+        {"id":"ColdGrey.Opacity.Set50","name":"Opacity | 50%","command":{"action":"adjustOpacity","relative":false,"opacity":50}},
+        {"id":"ColdGrey.Opacity.Set55","name":"Opacity | 55%","command":{"action":"adjustOpacity","relative":false,"opacity":55}},
+        {"id":"ColdGrey.Opacity.Set65","name":"Opacity | 65%","command":{"action":"adjustOpacity","relative":false,"opacity":65}},
+        {"id":"ColdGrey.Opacity.Set70","name":"Opacity | 70%","command":{"action":"adjustOpacity","relative":false,"opacity":70}},
+        {"id":"ColdGrey.Opacity.Set75","name":"Opacity | 75%","command":{"action":"adjustOpacity","relative":false,"opacity":75}},
+        {"id":"ColdGrey.Opacity.Set80","name":"Opacity | 80%","command":{"action":"adjustOpacity","relative":false,"opacity":80}},
+        {"id":"ColdGrey.Opacity.Set85","name":"Opacity | 85%","command":{"action":"adjustOpacity","relative":false,"opacity":85}},
+        {"id":"ColdGrey.Opacity.Set90","name":"Opacity | 90%","command":{"action":"adjustOpacity","relative":false,"opacity":90}},
+        {"id":"ColdGrey.Opacity.Set95","name":"Opacity | 95%","command":{"action":"adjustOpacity","relative":false,"opacity":95}},
+        {"id":"ColdGrey.Opacity.Set100","name":"Opacity | 100%","command":{"action":"adjustOpacity","relative":false,"opacity":100}},
+        {"id":"ColdGrey.Opacity.Less","name":"Opacity | -5%","command":{"action":"adjustOpacity","relative":true,"opacity":-5}},
+        {"id":"ColdGrey.Opacity.More","name":"Opacity | +5%","command":{"action":"adjustOpacity","relative":true,"opacity":5}}
+    ],
     "copyFormatting": "none",
     "copyOnSelect": false,
     "defaultProfile": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
@@ -38,10 +52,6 @@
         "list": [
             {
                 "antialiasingMode": "cleartype",
-                "backgroundImage": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState\\backgrounds\\friren_custom.png",
-                "backgroundImageAlignment": "center",
-                "backgroundImageOpacity": 0.07,
-                "backgroundImageStretchMode": "uniformToFill",
                 "colorScheme": "Cold Grey",
                 "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
                 "cursorShape": "bar",
@@ -52,17 +62,13 @@
                 "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
                 "hidden": false,
                 "name": "Windows PowerShell",
-                "opacity": 88,
+                "opacity": 60,
                 "padding": "8, 6, 8, 6",
                 "scrollbarState": "hidden",
                 "useAcrylic": true
             },
             {
                 "antialiasingMode": "cleartype",
-                "backgroundImage": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState\\backgrounds\\friren_custom.png",
-                "backgroundImageAlignment": "center",
-                "backgroundImageOpacity": 0.07,
-                "backgroundImageStretchMode": "uniformToFill",
                 "colorScheme": "Cold Grey",
                 "cursorShape": "bar",
                 "font": {
@@ -73,7 +79,7 @@
                 "hidden": false,
                 "name": "PowerShell",
                 "source": "Windows.Terminal.PowershellCore",
-                "opacity": 88,
+                "opacity": 60,
                 "padding": "8, 6, 8, 6",
                 "scrollbarState": "hidden",
                 "useAcrylic": true
