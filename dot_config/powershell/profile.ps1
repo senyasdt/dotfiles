@@ -157,6 +157,10 @@ if (Test-Command eza) {
     function ls { eza --long --all --group --icons=auto @args }
 }
 
+if ((Test-Command lazygit) -and !(Test-Command lg)) {
+    Set-Alias lg lazygit
+}
+
 if (Test-Command chezmoi) {
     Set-Alias ch chezmoi -ErrorAction SilentlyContinue
 }

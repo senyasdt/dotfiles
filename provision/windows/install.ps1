@@ -98,6 +98,7 @@ $scoopPackages = @(
     "ripgrep",
     "fd",
     "fzf",
+    "lazygit",
     "eza",
     "bat",
     "zoxide",
