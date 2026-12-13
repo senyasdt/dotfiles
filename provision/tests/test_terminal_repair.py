@@ -1,6 +1,6 @@
 """Regression tests for an existing Windows install and a customised WSL profile."""
 import ast
-import base64
+import re
 import json
 from pathlib import Path
 import shutil
@@ -61,63 +61,99 @@ assert(require("config.background_mode").backdrop({blend=40}).blend==100)
 assert(vim.api.nvim_get_hl(0,{name="WhichKeyNormal"}).bg==0x2d3035)
 """+data["probe"].replace("~/.config/wezterm",path.as_posix()))
 
-    def test_frieren_payload(self):
-        src=(ROOT/"dot_config/wezterm/executable_tab_bar.lua").read_text(encoding="utf8")
-        art=src[src.index("local function png_base64"):src.index("function M.setup(config)")]
+    def test_goldfish(self):
+        art=(ROOT/install.FISH).read_text(encoding="ascii")
+        rows=re.sub(r"\$[1-5]", "", art).splitlines()
+        self.assertEqual(len(rows),16)
+        self.assertLessEqual(max(map(len,rows)),24)
+        self.assertNotIn(chr(27),art)
+        for path in (install.PROFILE,install.WELCOME):
+            self.assertIn("goldfish.txt",(ROOT/path).read_text(encoding="utf8"))
+
+
+    @unittest.skipUnless(sys.platform == "win32" and shutil.which("pwsh") and shutil.which("fastfetch"),
+                         "Windows Fastfetch and PowerShell required")
+    def test_goldfish_closed_stdin(self):
+        script = r"""
+$ErrorActionPreference = 'Stop'
+$src = Get-Content -Raw -Encoding utf8 dot_config/powershell/profile.ps1
+$start = $src.IndexOf('function Show-GoldfishBanner')
+$end = $src.IndexOf('function Show-WorkstationInfo')
+. ([scriptblock]::Create($src.Substring($start, $end-$start)))
+$art = (Resolve-Path dot_config/wezterm/goldfish.txt).Path
+Set-Location ([Environment]::SystemDirectory)
+Show-GoldfishBanner -Art $art
+exit $LASTEXITCODE
+"""
+        out=sp.run(["pwsh","-NoProfile","-NonInteractive","-Command",script],cwd=ROOT,
+                   stdin=sp.DEVNULL,stdout=sp.PIPE,stderr=sp.PIPE,check=True)
+        self.assertNotIn(b"failed to parse",out.stdout+out.stderr)
+        rows=re.sub(rb"\x1b\[[0-9;]*m",b"",out.stdout).splitlines()
+        self.assertIn(b"@",rows[5][28:])
+        self.assertIn(b"Windows",rows[7][28:])
+        for i,line in enumerate((ROOT/install.FISH).read_text().splitlines(),1):
+            self.assertEqual(rows[i][2:26].rstrip(),re.sub(r"\$[1-5]","",line).rstrip().encode())
+
+    @unittest.skipUnless(shutil.which("pwsh"), "PowerShell required")
+    def test_powershell_idle(self):
+        sp.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command",
+                "./provision/tests/goldfish_idle.ps1"], cwd=ROOT, check=True, stdout=sp.PIPE)
+
+    def test_fish_animation(self):
+        src=(ROOT/install.TAB).read_text(encoding="utf8")
+        engine=src[src.index("local fish\n"):src.index("function M.setup(config)")]
         with tempfile.TemporaryDirectory() as tmp:
-            path=Path(tmp)
-            folder=path/".config/wezterm"
+            folder=Path(tmp)/".config/wezterm"
             folder.mkdir(parents=True)
-            png=(ROOT/"dot_config/wezterm/frieren.png").read_bytes()
-            (folder/"frieren.png").write_bytes(png)
-            lua("local wezterm={target_triple='windows',GLOBAL={},home_dir="+json.dumps(path.as_posix())+"}\n"+art+r"""
-local pane={id=0,y=15,paints=0}
-function pane:pane_id() return self.id end
-function pane:get_cursor_position() return {y=self.y} end
+            for rel in (install.FISH,install.MOTION):
+                shutil.copy(ROOT/rel,folder)
+            lua("local home="+json.dumps(Path(tmp).as_posix())+"\nlocal decode=vim.json.decode\ntable.unpack=table.unpack or unpack\n"+r"""local now = 0
+local wezterm = {GLOBAL={}, home_dir=home, json_parse=decode, strftime=function() return tostring(now) end}
+local pane={alt=false, writes=0}
+function pane:pane_id() return 0 end
 function pane:is_alt_screen_active() return self.alt end
-function pane:get_dimensions() return {cols=82,viewport_rows=27} end
-function pane:get_lines_as_text() return "\n\n                            druzh@homepc\n\n                            OS      Ubuntu\n                            Kernel  6\n                            CPU     x86\n                            Shell   zsh\n                            RAM     32\n\n                            ● ● ●\n\n" end
-function pane:inject_output(v)
-  assert(not self.alt)
-  self.paints=self.paints+1
-  local f=assert(io.open(wezterm.home_dir.."/payload","wb"))
-  f:write(v)
-  f:close()
+function pane:get_dimensions() return {cols=80,viewport_rows=24} end
+function pane:get_cursor_position() return {y=18} end
+function pane:get_lines_as_text()
+  if self.blank then return string.rep("\n",19) end
+  local rows={""}
+  for i=1,16 do
+    rows[i+1]="  "..self.banner:sub(24*i-23,24*i).."  "..(({[7]="OS Ubuntu",[8]="Kernel Linux",[11]="RAM 32"})[i] or "")
+  end
+  return table.concat(rows,"\n")
 end
-paint_welcome(pane)
-assert(pane.paints==1)
-local function ticks(n) for _=1,n do paint_welcome(pane) end end
-ticks(80)
-assert(pane.paints==1)
-for i=1,3 do
-  pane.alt=true
-  ticks(100)
-  assert(pane.paints==i)
-  pane.alt=false
-  ticks(10)
-  assert(pane.paints==i+1)
+function pane:inject_output(data)
+  self.writes=self.writes+1
+  self.last=data
+  assert(data:sub(1,2)=="\27".."7" and data:sub(-2)=="\27".."8")
+  for y,x,c in data:gmatch("\27%[(%d+);(%d+)H\27%[1;%d+m(.)") do
+    local j=(tonumber(y)-2)*24+tonumber(x)-2
+    assert(j>=1 and j<=384)
+    self.banner=self.banner:sub(1,j-1)..c..self.banner:sub(j+1)
+  end
 end
-pane.y=18
-ticks(40)
-assert(pane.paints==5)
-pane.id=2
-pane.y=21
-ticks(10)
-assert(pane.paints==5)
-pane.id=0
-local banner=pane.get_lines_as_text
-function pane:get_lines_as_text() return banner(self):gsub("                            OS","command output              OS") end
-ticks(10)
-assert(pane.paints==5)
-pane.y=1
-function pane:get_lines_as_text() return "$ " end
-ticks(80)
-assert(pane.paints==5)
+"""+engine+r"""local motion=load_fish()
+pane.banner=motion.frames[1]
+for i=0,8 do
+  now=i*300
+  animate_fish(pane)
+  assert(pane.banner==motion.frames[i%8+1], "frame "..i)
+end
+assert(pane.writes==8)
+now=2699; animate_fish(pane); assert(pane.writes==8)
+now=2700; animate_fish(pane); assert(pane.writes==9)
+pane.alt=true; now=3000; animate_fish(pane); assert(pane.writes==9)
+pane.alt=false; pane.banner=motion.frames[1]; animate_fish(pane); assert(pane.writes==10)
+pane.banner="x"..pane.banner:sub(2); now=3300; animate_fish(pane); assert(pane.writes==10)
+assert(io.open(welcome_marker,"w")):close()
+animate_fish(pane); assert(pane.writes==10)
+pane.banner=motion.frames[1]
+animate_fish(pane); assert(pane.writes==11 and pane.last:find("\27[2K",1,true))
+pane.blank=true
+animate_fish(pane); assert(pane.writes==11)
+assert(os.remove(welcome_marker))
+animate_fish(pane); assert(pane.writes==12 and pane.last:gsub("\27%[[%d;]*m",""):find("OS Ubuntu",1,true))
 """)
-            stream=(path/"payload").read_bytes()
-            self.assertTrue(stream.startswith(b"\x1b7\x1b[2;5H"))
-            self.assertTrue(stream.endswith(b"\x07\x1b8"))
-            self.assertEqual(base64.b64decode(stream.split(b":",1)[1][:-3],validate=True),png)
 
 
 if __name__=="__main__":

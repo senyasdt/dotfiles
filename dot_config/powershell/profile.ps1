@@ -189,9 +189,116 @@ if (Test-Path -LiteralPath $doctorScript) {
     Set-Alias vdoctor doctor-vial -ErrorAction SilentlyContinue
 }
 
+function Start-GoldfishAnimation {
+    param([string]$Art, [int]$Top)
+    if ($script:goldfishSubscription) {
+        Unregister-Event -SubscriptionId $script:goldfishSubscription -Force -ErrorAction SilentlyContinue
+        $script:goldfishSubscription = $null
+    }
+    if ($Top -lt 0 -or !(Get-Module PSReadLine) -or $Host.Name -ne 'ConsoleHost') { return }
+    $motion = [IO.File]::ReadAllText([IO.Path]::ChangeExtension($Art, 'json')) | ConvertFrom-Json
+    $base = ([IO.File]::ReadAllLines($Art) | ForEach-Object { ($_ -replace '\$[1-5]', '').PadRight(24) }) -join ''
+    if ($base.Length -ne 384) { return }
+    $frames = foreach ($i in 0..7) {
+        $chars = $base.ToCharArray()
+        foreach ($track in $motion.tracks) {
+            $y, $x, $color, $glyphs = $track
+            if ($y -notin 1..16 -or $x -notin 1..24 -or $color -notin 31..36 -or $glyphs -cnotmatch '^[ -~]{8}$') { return }
+            $chars[($y-1)*24+$x-1] = $glyphs[$i]
+        }
+        -join $chars
+    }
+    $state = @{
+        Marker = Join-Path (Split-Path -Parent $Art) 'welcome.disabled'
+        Snapshot = $null
+        UI = $Host.UI.RawUI
+        Rect = [System.Management.Automation.Host.Rectangle]::new(2, $Top, 25, ($Top+15))
+        Frames = $frames
+        Motion = $motion
+        Clock = [Diagnostics.Stopwatch]::StartNew()
+        Index = 0
+    }
+    # PSReadLine raises OnIdle while waiting for input with an empty line.
+    # No timer thread can write into a running foreground application.
+    $tick = {
+        $s = $script:fishState
+        if (!$s) { return }
+        $now = $s.Clock.ElapsedMilliseconds
+        try {
+            $ui = $s.UI
+            $rect = $s.Rect
+            $origin = $ui.WindowPosition
+            if ($ui.WindowSize.Width -lt 68 -or $origin.X -ne 0) { throw 'Banner outside viewport' }
+            $hidden = [IO.File]::Exists($s.Marker)
+            if ($null -ne $s.Snapshot) {
+                if ($hidden) { return }
+                $box = $s.Box
+                if ($box.Top -lt $origin.Y -or $box.Right -ge $ui.WindowSize.Width -or
+                    $ui.CursorPosition.Y -le $box.Bottom) { throw 'Banner moved' }
+                foreach ($cell in $ui.GetBufferContents($box)) {
+                    if ($cell.Character -ne ' ') { throw 'Banner space reused' }
+                }
+                $ui.SetBufferContents([System.Management.Automation.Host.Coordinates]::new(0,$box.Top), $s.Snapshot)
+                $s.Snapshot = $null
+            }
+            # A prompt or a command may have scrolled the banner up a few rows.
+            # Never write unless the full previous frame still matches.
+            $matched = $false
+            for ($shift = 0; $shift -le 4 -and $rect.Top -ge $origin.Y; $shift++) {
+                $cells = $ui.GetBufferContents($rect)
+                $text = [Text.StringBuilder]::new(384)
+                foreach ($cell in $cells) { [void]$text.Append($cell.Character) }
+                if ($text.ToString() -ceq $s.Frames[$s.Index]) {
+                    $matched = $true
+                    $s.Rect = $rect
+                    break
+                }
+                $rect = [System.Management.Automation.Host.Rectangle]::new(2, ($rect.Top-1), 25, ($rect.Bottom-1))
+            }
+            if (!$matched -or $ui.CursorPosition.Y -le $rect.Bottom) { throw 'Banner replaced' }
+            if ($hidden) {
+                $s.Box = [System.Management.Automation.Host.Rectangle]::new(0,$rect.Top,($ui.WindowSize.Width-1),$rect.Bottom)
+                $s.Snapshot = $ui.GetBufferContents($s.Box)
+                $esc = [char]27
+                $clear = foreach ($row in $rect.Top..$rect.Bottom) { "$esc[$($row-$origin.Y+1);1H$esc[2K" }
+                [Console]::Write("${esc}7$(-join $clear)${esc}8")
+                return
+            }
+            $next = [int]([Math]::Floor($now / $s.Motion.frameMs) % 8)
+            if ($next -eq $s.Index) { return }
+            $esc = [char]27
+            $out = [Text.StringBuilder]::new("${esc}7")
+            foreach ($track in $s.Motion.tracks) {
+                $y, $x, $color, $glyphs = $track
+                if ($glyphs[$next] -ceq $glyphs[$s.Index]) { continue }
+                $row = $rect.Top - $origin.Y + $y
+                [void]$out.Append("$esc[$row;$($x+2)H$esc[1;$($color)m$($glyphs[$next])")
+            }
+            [Console]::Write($out.Append("${esc}8").ToString())
+            $s.Index = $next
+        } catch {
+            Unregister-Event -SubscriptionId $eventSubscriber.SubscriptionId -Force -ErrorAction SilentlyContinue
+        }
+    }
+    $job = Register-EngineEvent -SourceIdentifier PowerShell.OnIdle -Action $tick
+    $job.Module.SessionState.PSVariable.Set("fishState", $state)
+    $script:goldfishSubscription = (Get-EventSubscriber -SourceIdentifier PowerShell.OnIdle |
+        Where-Object { $_.Action -eq $job }).SubscriptionId
+}
+
+function Show-GoldfishBanner {
+    param([string]$Art)
+    # Five leading rows place the title on row five of the fish (one row of logo padding).
+    # Keep Fastfetch's native config and leave stdin attached to the console.
+    $layout = 'break:break:break:break:break:title:break:os:kernel:shell:uptime:memory:break:colors'
+    fastfetch --structure $layout --logo-type file --logo $Art --logo-padding-top 1 --logo-padding-left 2 --logo-padding-right 2 `
+        --logo-color-1 yellow --logo-color-2 cyan --logo-color-3 blue --logo-color-4 magenta --logo-color-5 red
+}
+
 function Show-WorkstationInfo {
+    if ([IO.File]::Exists((Join-Path $HOME '.config/wezterm/welcome.disabled'))) { return }
     if (!(Test-Command fastfetch)) { return }
-    $art = Join-Path $HOME '.config/fastfetch/frieren.six'
+    $art = Join-Path $HOME '.config/wezterm/goldfish.txt'
     # A directly launched pwsh can be hosted by Terminal without WT_SESSION.
     $directConsole = $Host.Name -eq 'ConsoleHost' -and $Host.UI.SupportsVirtualTerminal -and
         !$env:TERM_PROGRAM -and !$env:SSH_CONNECTION -and !$env:ConEmuPID -and !$env:ANSICON
@@ -199,17 +306,38 @@ function Show-WorkstationInfo {
         fastfetch
         return
     }
-    if ([Console]::WindowWidth -lt 68 -or [Console]::WindowHeight -lt 15) {
+    if ([Console]::WindowWidth -lt 68 -or [Console]::WindowHeight -lt 19) {
         fastfetch --logo-type none
         return
     }
-    # Fastfetch fills the left margin with spaces. Paint only after those writes.
-    # The managed config emits 13 rows including the trailing two blank rows.
-    fastfetch --logo-type data --logo ' ' --logo-padding-top 0 --logo-padding-right 27
-    if ($LASTEXITCODE -ne 0) { return }
-    $esc = [char]27
-    $image = [IO.File]::ReadAllText($art)
-    [Console]::Write("${esc}7${esc}[12A${esc}[5G$image${esc}8")
+    $fishTop = [Console]::CursorTop + 1
+    Show-GoldfishBanner -Art $art
+    if ($LASTEXITCODE -eq 0) {
+        try { Start-GoldfishAnimation -Art $art -Top $fishTop } catch { Write-Verbose $_ }
+    }
+}
+
+function Switch-WorkstationWelcome {
+    $marker = Join-Path $HOME '.config/wezterm/welcome.disabled'
+    if ([IO.File]::Exists($marker)) {
+        [IO.File]::Delete($marker)
+    } else {
+        [IO.File]::WriteAllText($marker, '')
+    }
+}
+
+if ((Get-Module PSReadLine) -and $Host.Name -eq 'ConsoleHost' -and !$env:SSH_CONNECTION) {
+    # PSReadLine distinguishes uppercase Alt+P from lowercase Alt+p.
+    Set-PSReadLineKeyHandler -Chord 'Alt+P',("Alt+" + [char]0x0417) -BriefDescription ToggleWelcome -ScriptBlock {
+        Switch-WorkstationWelcome
+        # A session started with the banner disabled has no saved rows yet.
+        if (![IO.File]::Exists((Join-Path $HOME '.config/wezterm/welcome.disabled')) -and
+            (!$script:goldfishSubscription -or !(Get-EventSubscriber -SubscriptionId $script:goldfishSubscription -ErrorAction SilentlyContinue))) {
+            [Console]::WriteLine()
+            Show-WorkstationInfo
+            [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
+        }
+    }
 }
 
 # Terminal invokes Show-WorkstationInfo via startupActions only for the initial tab.

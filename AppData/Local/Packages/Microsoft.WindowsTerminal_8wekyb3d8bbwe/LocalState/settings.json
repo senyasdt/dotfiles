@@ -78,6 +78,7 @@
                 "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
                 "hidden": false,
                 "name": "PowerShell",
+                "intenseTextStyle": "all",
                 "source": "Windows.Terminal.PowershellCore",
                 "opacity": 60,
                 "padding": "8, 6, 8, 6",

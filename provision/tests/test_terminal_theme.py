@@ -24,7 +24,7 @@ class TestTheme(unittest.TestCase):
         self.folder = self.home / ".config/wezterm"
         self.state = self.folder / "terminal-sync"
         for rel in (".chezmoiignore.tmpl", ".chezmoiignore", ".chezmoidata/windows-desktop.json",
-                    *[n for n in setup.FILES if not n.endswith(".py")]):
+                    *[n for n in setup.FILES if n not in (setup.FISH, setup.MOTION) and not n.endswith(".py")]):
             file = self.src / rel
             file.parent.mkdir(exist_ok=True, parents=True)
             file.write_bytes(setup.base(rel))
@@ -64,7 +64,11 @@ class TestTheme(unittest.TestCase):
             for path in (tab, live)
         }))
         setup.install(self.home, self.src, True)
-        self.assertIn(b"welcome_pane", live.read_bytes())
+        self.assertNotIn(b"1337;File", live.read_bytes())
+        self.assertIn(b"animate_fish", live.read_bytes())
+        self.assertEqual((self.folder/"goldfish.json").read_bytes(), (root/setup.MOTION).read_bytes())
+        self.assertIn(b"goldfish.txt", (self.folder/"welcome.sh").read_bytes())
+        self.assertTrue((self.folder/"goldfish.txt").exists())
         self.assertEqual(self.wt.read_bytes(), self.old)
         setup.undo(self.home, self.src)
         self.assertEqual(tab.read_bytes(), old_source)

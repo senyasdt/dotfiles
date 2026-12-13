@@ -15,12 +15,21 @@ import terminal_theme as theme
 
 BASE = "bf3140e0772b8bb093b594811817070ba9a6ce0b"
 TAB = "dot_config/wezterm/executable_tab_bar.lua"
+MOTION = "dot_config/wezterm/goldfish.json"
+FISH = "dot_config/wezterm/goldfish.txt"
+WELCOME = "dot_config/wezterm/welcome.sh"
+PROFILE = "dot_config/powershell/profile.ps1"
+KEYS = "dot_config/wezterm/wezterm_vim.lua"
 FILES = {
+    KEYS: ".config/wezterm/wezterm_vim.lua",
+    MOTION: ".config/wezterm/goldfish.json",
+    FISH: ".config/wezterm/goldfish.txt",
+    WELCOME: ".config/wezterm/welcome.sh",
     TAB: ".config/wezterm/tab_bar.lua",
     "dot_config/wezterm/executable_theme.lua.tmpl": ".config/wezterm/theme.lua",
     "dot_config/wezterm/executable_generate-theme-from-wallpaper.sh.tmpl": ".config/wezterm/generate-theme-from-wallpaper.sh",
     "dot_config/wezterm/terminal_theme.py": ".config/wezterm/terminal_theme.py",
-    "dot_config/powershell/profile.ps1": ".config/powershell/profile.ps1",
+    PROFILE: ".config/powershell/profile.ps1",
 }
 ZSH = "dot_zshrc.tmpl"
 NVIM = "nvim-full/lua/config/theme_sync.lua"
@@ -50,15 +59,26 @@ def install(home, source, fixture=False, check=False):
     if not fixture:
         sp.run(["chezmoi", "--no-pager", "diff", "--", *[home / v for v in FILES.values()
                 if (home / v).exists()]], check=True, stdout=sp.DEVNULL)
+    backup = home / ".cache/terminal-themes-v1/windows.json"
+    saved = theme.read(backup)
+    previous = json.loads(saved) if saved else {}
     changes = {}
     for rel, out in FILES.items():
         src, dst = source / rel, home / out
         original, live = theme.read(src), theme.read(dst)
         new = (ROOT / rel).read_bytes()
-        old = None if rel.endswith(".py") else base(rel)
-        # Upgrade only the released single-paint version, never an unknown edit.
-        if rel == TAB and fingerprint(normalized(original)) == "46e137e080604419d4830b6d08dc7093eb2ad44dd1db2a7f3d66216cc28b562b":
+        old = None if rel in (FISH, MOTION) or rel.endswith(".py") else base(rel)
+        # Accept only known releases of the old welcome adapters.
+        if fingerprint(normalized(original)) in {
+            TAB: {"46e137e080604419d4830b6d08dc7093eb2ad44dd1db2a7f3d66216cc28b562b",
+                  "7ece926af239b9060386d0eab985622580ff03024b64c5188e0f511759ee2b4c"},
+            PROFILE: {"137e82ef942b8220494f68dbe7015aaf3baf4f60a453f2d56f7ffe38f57dc01f"},
+        }.get(rel, ()):
             old = original
+        # An exact match to the last installation can be upgraded in place.
+        if rel in (TAB, PROFILE, WELCOME, FISH, MOTION, KEYS) and original is not None:
+            if previous.get(str(src), [None, None])[1] == fingerprint(original):
+                old = original
         guard(src, original, new, old)
         rendered = sp.check_output([*config, "cat", "--", dst], env=env)
         if not rendered.strip():
@@ -75,6 +95,22 @@ def install(home, source, fixture=False, check=False):
         raise RuntimeError("Windows Terminal settings not found")
     name, state = theme.plan(home)
     changes.update(state)
+    wt = home / theme.WT
+    original, planned = changes[wt]
+    if saved:
+        # Preserve settings changed since installation, including theme switches.
+        upgrade = {path for rel in (TAB, PROFILE, WELCOME, FISH, MOTION, KEYS)
+                   for path in (source / rel, home / FILES[rel])}
+        changes = {p:v for p,v in changes.items() if p in upgrade}
+        planned = original
+    if not saved or previous.get(str(wt), [None, None])[1] == fingerprint(original):
+        settings = json.loads(planned)
+        profiles = settings["profiles"]
+        if "intenseTextStyle" not in profiles.get("defaults", {}):
+            for profile in profiles["list"]:
+                if profile.get("name") == "PowerShell" and "intenseTextStyle" not in profile:
+                    profile["intenseTextStyle"] = "all"
+                    changes[wt] = (original, theme.encode(settings))
     changes = {k: v for k,v in changes.items() if v[0] != v[1]}
     if check:
         print(f"Windows preview: {name}, {len(changes)} files would change. Nothing written.")
@@ -82,17 +118,6 @@ def install(home, source, fixture=False, check=False):
     if not changes:
         print("Already current:", name)
         return
-    backup = home / ".cache/terminal-themes-v1/windows.json"
-    saved = theme.read(backup)
-    previous = json.loads(saved) if saved else {}
-    if saved:
-        # A v1 install may have changed themes or had settings rewritten by WT.
-        # Apply only this upgrade. Do not reapply the original Windows settings.
-        upgrade = {source / TAB, home / FILES[TAB]}
-        changes = {p:v for p,v in changes.items() if p in upgrade}
-        if not changes:
-            print("Windows welcome adapter already current")
-            return
     manifest = {str(path): [base64.b64encode(old).decode() if old is not None else None,
                             fingerprint(new)] for path, (old,new) in changes.items()}
     # Keep the original pre-install bytes across successive adapter upgrades.

@@ -13,3 +13,4 @@ dot_config/yasb/scripts/*.vbs text eol=lf
 # Preserve replayable patch bytes; space-only context lines are intentional.
 dot_config/desktop-customization/komorebi-scrolling/native/*.patch -text -whitespace
 dot_config/wezterm/welcome.sh text eol=lf
+dot_config/wezterm/goldfish.txt text eol=lf
