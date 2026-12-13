@@ -189,7 +189,7 @@ function Show-WorkstationInfo {
     if ($LASTEXITCODE -ne 0) { return }
     $esc = [char]27
     $image = [IO.File]::ReadAllText($art)
-    [Console]::Write("${esc}7${esc}[13A${esc}[1G$image${esc}8")
+    [Console]::Write("${esc}7${esc}[12A${esc}[5G$image${esc}8")
 }
 
 Clear-Host
