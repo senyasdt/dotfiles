@@ -1,3 +1,4 @@
+$env:PSModulePath = (Join-Path $HOME ".local\share\PowerShellModules") + ";" + $env:PSModulePath
 function Test-Command {
     param([Parameter(Mandatory = $true)][string]$Name)
 
@@ -169,9 +170,27 @@ if (Test-Path -LiteralPath $doctorScript) {
     Set-Alias vdoctor doctor-vial -ErrorAction SilentlyContinue
 }
 
+function Show-WorkstationInfo {
+    $art = Join-Path $HOME '.config/fastfetch/frieren.six'
+    if (!$env:WT_SESSION -or [Console]::IsOutputRedirected -or $env:TERM_PROGRAM -eq 'vscode' -or !(Test-Path -LiteralPath $art)) {
+        fastfetch
+        return
+    }
+    if ([Console]::WindowWidth -lt 68 -or [Console]::WindowHeight -lt 15) {
+        fastfetch --logo-type none
+        return
+    }
+    # Pre-encoded transparent SIXEL for the 10 pt Windows Terminal profile.
+    # Restore the cursor before Fastfetch writes the system information.
+    $esc = [char]27
+    $image = [IO.File]::ReadAllText($art)
+    [Console]::Write("${esc}7$image${esc}8")
+    fastfetch --logo-type data --logo ' ' --logo-padding-top 0 --logo-padding-right 27
+}
+
 Clear-Host
 if (Test-Command fastfetch) {
-    fastfetch
+    Show-WorkstationInfo
 }
 
 $ompConfig = Join-Path $HOME ".config/powershell/druzh.omp.json"

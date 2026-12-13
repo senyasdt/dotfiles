@@ -1,5 +1,24 @@
 # Windows: LeopardWM + YASB
 
+## PowerShell и Фрирен
+
+Для восстановления на Windows используй профиль `full,desktop` из раздела
+установки ниже. В план входят Windows Terminal, PowerShell 7, JetBrainsMono-NF,
+Oh My Posh, Fastfetch, fzf, zoxide, posh-git, Terminal-Icons и PSFzf.
+Обычный `chezmoi apply` переносит файлы, установку программ выполняет
+`provision/windows/restore.ps1 -Profiles full,desktop -Apply`.
+После установки открой новую вкладку PowerShell в Windows Terminal.
+Если выполнение локальных профилей заблокировано, проверь
+`Get-ExecutionPolicy -List` для своей учётной записи.
+
+Оба профиля из Documents загружают `~/.config/powershell/profile.ps1`.
+Портрет в `~/.config/fastfetch/frieren.six` подготовлен из
+`frieren-flowers.png` для Windows Terminal с SIXEL и шрифтом 10 пт.
+Команда `Show-WorkstationInfo` повторяет вывод. При ширине менее
+68 колонок или высоте менее 15 строк остаётся только текст.
+В других терминалах и при отдельном запуске Fastfetch используется
+компактный текстовый логотип.
+
 ## Docker Desktop отдельно от рабочего стола
 
 Профиль `full` включает Docker Desktop с WSL 2. Для точечной установки:
