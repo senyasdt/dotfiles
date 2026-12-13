@@ -85,13 +85,35 @@ local function png_base64(data)
 end
 
 local function paint_welcome(pane)
-	if not wezterm.target_triple:find("windows") or wezterm.GLOBAL.welcome_done then return end
-	local tries = (wezterm.GLOBAL.welcome_ticks or 0) + 1
-	wezterm.GLOBAL.welcome_ticks = tries
-	if tries > 48 then wezterm.GLOBAL.welcome_done = true; return end
-	if pane:is_alt_screen_active() then return end
+	if not wezterm.target_triple:find("windows") then return end
+	local state = wezterm.GLOBAL
+	local owner = state.welcome_pane
+	if owner ~= nil and owner ~= pane:pane_id() then return end
+	if pane:is_alt_screen_active() then
+		-- Vim may be open for hours. Never draw or consume retries on its screen.
+		if owner ~= nil and state.welcome_position ~= "alt" then
+			state.welcome_position = "alt"
+			state.welcome_ticks = 0
+		end
+		return
+	end
 	local size = pane:get_dimensions()
 	if size.cols < 68 or size.viewport_rows < 15 then return end
+	-- ConPTY can also repaint the main screen without forwarding the alt-screen
+	-- transition. A changed prompt row catches this, including a quick :q.
+	local position = table.concat({size.cols, size.viewport_rows, size.physical_top or 0,
+		pane:get_cursor_position().y}, ":")
+	if owner ~= nil then
+		if state.welcome_position == position then return end
+		if state.welcome_pending ~= position then
+			state.welcome_pending = position
+			state.welcome_ticks = 0
+			return -- let the shell finish restoring the prompt before painting
+		end
+	end
+	local tries = (state.welcome_ticks or 0) + 1
+	if tries > (owner == nil and 48 or 6) then return end
+	state.welcome_ticks = tries
 	local lines = {}
 	for line in (pane:get_lines_as_text() .. "\n"):gmatch("([^\n]*)\n") do
 		lines[#lines+1] = line
@@ -105,6 +127,10 @@ local function paint_welcome(pane)
 			and label(3,"Kernel") and label(4,"CPU") and label(5,"Shell")
 			and label(6,"RAM") and (lines[row+8] or ""):find("●",1,true) then
 			if row + 11 > size.viewport_rows then return end
+			-- Only use the blank left margin reserved by welcome.sh.
+			for y = math.max(1, row-1), math.max(1, row-1) + 10 do
+				if (lines[y] or ""):sub(1,24):find("%S") then return end
+			end
 			local file = io.open(wezterm.home_dir .. "/.config/wezterm/frieren.png", "rb")
 			if not file then return end
 			local data = file:read("*a")
@@ -112,7 +138,10 @@ local function paint_welcome(pane)
 			if data:sub(1,8) ~= "\137PNG\r\n\26\n" or #data > 1048576 then return end
 			pane:inject_output(("\27\55\27[%d;5H\27]1337;File=inline=1;width=20;height=11;preserveAspectRatio=1:%s\7\27\56")
 				:format(math.max(1,row-1), png_base64(data)))
-			wezterm.GLOBAL.welcome_done = true
+			state.welcome_pane = pane:pane_id()
+			state.welcome_position = position
+			state.welcome_pending = ""
+			state.welcome_ticks = 0
 			return
 		end
 	end
@@ -163,8 +192,8 @@ function M.setup(config)
 
 	wezterm.on("update-status", function(window, pane)
 		local ok, err = pcall(paint_welcome, pane)
-		if not ok and not wezterm.GLOBAL.welcome_done then
-			wezterm.GLOBAL.welcome_done = true
+		if not ok and not wezterm.GLOBAL.welcome_error then
+			wezterm.GLOBAL.welcome_error = true
 			wezterm.log_error("Welcome image: " .. tostring(err))
 		end
 		local active_key_table = window:active_key_table()

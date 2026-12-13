@@ -56,6 +56,9 @@ def install(home, source, fixture=False, check=False):
         original, live = theme.read(src), theme.read(dst)
         new = (ROOT / rel).read_bytes()
         old = None if rel.endswith(".py") else base(rel)
+        # Upgrade only the released single-paint version, never an unknown edit.
+        if rel == TAB and fingerprint(normalized(original)) == "46e137e080604419d4830b6d08dc7093eb2ad44dd1db2a7f3d66216cc28b562b":
+            old = original
         guard(src, original, new, old)
         rendered = sp.check_output([*config, "cat", "--", dst], env=env)
         if not rendered.strip():
@@ -92,6 +95,10 @@ def install(home, source, fixture=False, check=False):
             return
     manifest = {str(path): [base64.b64encode(old).decode() if old is not None else None,
                             fingerprint(new)] for path, (old,new) in changes.items()}
+    # Keep the original pre-install bytes across successive adapter upgrades.
+    for key, record in manifest.items():
+        if key in previous:
+            record[0] = previous[key][0]
     theme.commit({backup: (saved, theme.encode({**previous, **manifest})), **changes})
     print("Windows installed:", name)
 

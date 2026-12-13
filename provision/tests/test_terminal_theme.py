@@ -50,6 +50,26 @@ class TestTheme(unittest.TestCase):
         self.assertEqual(self.wt.read_bytes(), self.old)
         self.assertFalse((self.folder / "terminal_theme.py").exists())
 
+    def test_upgrade_existing_welcome(self):
+        tab = self.src / setup.TAB
+        live = self.home / setup.FILES[setup.TAB]
+        old_source = tab.read_bytes()
+        version = subprocess.check_output(["git", "-C", root, "show", "8e81c7d:" + setup.TAB])
+        tab.write_bytes(version)
+        live.write_bytes(version)
+        backup = self.home / ".cache/terminal-themes-v1/windows.json"
+        backup.parent.mkdir(parents=True)
+        backup.write_bytes(theme.encode({
+            str(path): [setup.base64.b64encode(old_source).decode(), setup.fingerprint(version)]
+            for path in (tab, live)
+        }))
+        setup.install(self.home, self.src, True)
+        self.assertIn(b"welcome_pane", live.read_bytes())
+        self.assertEqual(self.wt.read_bytes(), self.old)
+        setup.undo(self.home, self.src)
+        self.assertEqual(tab.read_bytes(), old_source)
+        self.assertEqual(live.read_bytes(), old_source)
+
     def test_switch(self):
         self.switch()
         self.assertEqual(self.switch(), 0)
