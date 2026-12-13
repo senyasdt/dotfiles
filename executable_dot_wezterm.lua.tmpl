@@ -300,7 +300,28 @@ end)
 
 -- ───────────────────────── Window on startup  ────────────────────
 wezterm.on("gui-startup", function(cmd)
-	local tab, pane, window = wezterm.mux.spawn_window(cmd or {})
+	-- Only wrap the GUI's initial local login, never new tabs or explicit commands.
+	cmd = cmd or {}
+	if (not cmd.args or #cmd.args == 0) and (not cmd.domain or cmd.domain == "DefaultDomain") and not config.default_prog then
+		local dir = wezterm.home_dir .. "/.config/wezterm"
+		local welcome = io.open(dir .. "/welcome.sh", "r")
+		if welcome then
+			welcome:close()
+			if wezterm.target_triple:find("windows") then
+				dir = dir:gsub("\\", "/"):gsub("^(%a):/", function(drive)
+					return "/mnt/" .. drive:lower() .. "/"
+				end)
+			end
+			cmd.args = { "/bin/sh", "-c",
+				[=[if [ -z "$SHELL" ] && command -v getent >/dev/null; then
+  SHELL=$(getent passwd "$(id -u)" | cut -d: -f7)
+  export SHELL
+fi
+if [ -r "$1/welcome.sh" ]; then . "$1/welcome.sh"; fi
+exec "${SHELL:-/bin/sh}" -l]=], "wezterm", dir }
+		end
+	end
+	local tab, pane, window = wezterm.mux.spawn_window(cmd)
 	local gui_window = window:gui_window()
 
 	-- Native fullscreen opens a separate macOS Space. Keep the window managed

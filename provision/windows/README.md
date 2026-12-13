@@ -14,7 +14,7 @@ Oh My Posh, Fastfetch, fzf, zoxide, posh-git, Terminal-Icons и PSFzf.
 Оба профиля из Documents загружают `~/.config/powershell/profile.ps1`.
 Портрет в `~/.config/fastfetch/frieren.six` подготовлен из
 `frieren-flowers.png` для Windows Terminal с SIXEL и шрифтом 10 пт.
-Команда `Show-WorkstationInfo` повторяет вывод. При ширине менее
+При обычном запуске Windows Terminal команда `startupActions` показывает портрет только в первой вкладке. При запуске с аргументами Windows Terminal пропускает стартовую команду. Команда `Show-WorkstationInfo` повторяет вывод. При ширине менее
 68 колонок или высоте менее 15 строк остаётся только текст.
 В других терминалах и при отдельном запуске Fastfetch используется
 компактный текстовый логотип.

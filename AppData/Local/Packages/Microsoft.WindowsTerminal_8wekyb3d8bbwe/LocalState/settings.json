@@ -1,6 +1,7 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
+    "startupActions": "new-tab pwsh.exe -NoLogo -NoExit -Command Show-WorkstationInfo",
     "actions": [],
     "copyFormatting": "none",
     "copyOnSelect": false,

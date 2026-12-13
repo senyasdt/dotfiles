@@ -171,6 +171,7 @@ if (Test-Path -LiteralPath $doctorScript) {
 }
 
 function Show-WorkstationInfo {
+    if (!(Test-Command fastfetch)) { return }
     $art = Join-Path $HOME '.config/fastfetch/frieren.six'
     # A directly launched pwsh can be hosted by Terminal without WT_SESSION.
     $directConsole = $Host.Name -eq 'ConsoleHost' -and $Host.UI.SupportsVirtualTerminal -and
@@ -192,8 +193,14 @@ function Show-WorkstationInfo {
     [Console]::Write("${esc}7${esc}[12A${esc}[5G$image${esc}8")
 }
 
-Clear-Host
-if (Test-Command fastfetch) {
+# Terminal invokes Show-WorkstationInfo via startupActions only for the initial tab.
+# A desktop launcher can also start pwsh directly without WT_SESSION.
+if (!$env:WT_SESSION -and !$env:TERM_PROGRAM -and !$env:SSH_CONNECTION -and
+    $Host.Name -eq 'ConsoleHost' -and ![Console]::IsOutputRedirected -and
+    (Test-Command fastfetch) -and ![Environment]::GetCommandLineArgs().Where({
+        $_ -in '-Command','-c','-EncodedCommand','-NonInteractive'
+    }).Count) {
+    Clear-Host
     Show-WorkstationInfo
 }
 
