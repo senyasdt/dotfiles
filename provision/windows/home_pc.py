@@ -51,11 +51,15 @@ def snapshot():
     return json.dumps(data, sort_keys=True).encode()
 
 
+def owner_sid():
+    user = sp.check_output(["whoami", "/user", "/fo", "csv", "/nh"])
+    return re.search(rb"S-1-[0-9-]+", user)[0].decode()
+
+
 @contextmanager
 def protected(parent=None):
     with tempfile.TemporaryDirectory(dir=parent) as tmp:
-        user = sp.check_output(["whoami", "/user", "/fo", "csv", "/nh"])
-        sid = re.search(rb"S-1-[0-9-]+", user)[0].decode()
+        sid = owner_sid()
         sp.run(["icacls", tmp, "/inheritance:r", "/grant:r",
                 "*" + sid + ":(OI)(CI)F"], check=True, stdout=sp.DEVNULL)
         yield Path(tmp)
@@ -149,14 +153,23 @@ def restore(raw):
                 if path.name.startswith("id_"):
                     base = path.name.removesuffix(".pub")
                     conflicts.update((base, base + ".pub"))
-    # Windows rename preserves the ACL on this volume and refuses collisions.
+    # Windows rename refuses collisions. Set explicit permissions at the final path.
     with protected(SSH) as tmp:
+        sid = owner_sid()
         for path, value in files.items():
             if path.exists() or path.name in conflicts:
                 continue
             stage = Path(tmp) / path.name
+            # TemporaryDirectory may grant OWNER RIGHTS, rejected by OpenSSH.
+            stage.touch(exist_ok=False)
             stage.write_bytes(value)
             os.rename(stage, path)
+            sp.run(["icacls", path, "/inheritance:r", "/grant:r", "*" + sid + ":F"],
+                   stdout=sp.DEVNULL, check=True)
+            sp.run(["icacls", path, "/remove:g", "*S-1-3-4"],
+                   stdout=sp.DEVNULL, check=True)
+            if path.name == "config" and SSH == Path.home() / ".ssh":
+                sp.run(["ssh", "-G", "localhost"], stdout=sp.DEVNULL, check=True)
             print("Restored:", path.name)
 
 
