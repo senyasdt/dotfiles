@@ -41,6 +41,18 @@ if ((Test-Command python) -and (-not (Test-Command python3))) {
     Set-Alias python3 python -ErrorAction SilentlyContinue
 }
 
+$terminalSync = Join-Path $HOME ".config/wezterm/terminal-sync"
+$terminalRoles = $null
+if (Test-Path -LiteralPath "$terminalSync/roles.json") {
+    try {
+        $terminalRoles = [IO.File]::ReadAllText("$terminalSync/roles.json") | ConvertFrom-Json -ErrorAction Stop
+        $fzfStyle = [IO.File]::ReadAllText("$terminalSync/fzf.txt").Trim()
+        if ($fzfStyle -match '^--color=[a-zA-Z0-9+#,:-]+$' -and !([string]$env:FZF_DEFAULT_OPTS).Contains($fzfStyle)) {
+            $env:FZF_DEFAULT_OPTS = "$env:FZF_DEFAULT_OPTS $fzfStyle".Trim()
+        }
+    } catch { Write-Verbose "No shared terminal palette available" }
+}
+
 if (Get-Module -ListAvailable -Name PSReadLine) {
     Import-Module PSReadLine -ErrorAction SilentlyContinue
 
@@ -55,17 +67,20 @@ if (Get-Module -ListAvailable -Name PSReadLine) {
     try {
         Set-PSReadLineOption -BellStyle None -ErrorAction Stop
         Set-PSReadLineOption -HistorySearchCursorMovesToEnd -ErrorAction Stop
-        Set-PSReadLineOption -Colors @{
-            InlinePrediction = "#6c7086"
-            Command          = "#8aadf4"
-            Parameter        = "#c6a0f6"
-            String           = "#a6da95"
-            Operator         = "#f5a97f"
-            Variable         = "#eed49f"
-            Number           = "#f5bde6"
-            Type             = "#91d7e3"
-            Comment          = "#939ab7"
-        } -ErrorAction Stop
+        if ($terminalRoles) {
+            $colors = @{}
+            foreach ($item in $terminalRoles.PSObject.Properties) {
+                if ($item.Value -match '^#[0-9a-f]{6}$' -and $item.Name -ne 'Selection') {
+                    $colors[$item.Name] = $item.Value
+                }
+            }
+            $sel = $terminalRoles.Selection
+            if ($sel -match '^#[0-9a-f]{6}$') {
+                $rgb = 1,3,5 | ForEach-Object { [Convert]::ToInt32($sel.Substring($_,2),16) }
+                $colors.Selection = "$([char]27)[48;2;$($rgb -join ';')m"
+            }
+            Set-PSReadLineOption -Colors $colors -ErrorAction Stop
+        }
     }
     catch {
     }
@@ -209,6 +224,9 @@ if (!$env:WT_SESSION -and !$env:TERM_PROGRAM -and !$env:SSH_CONNECTION -and
 }
 
 $ompConfig = Join-Path $HOME ".config/powershell/druzh.omp.json"
+if ($terminalRoles -and (Test-Path -LiteralPath "$terminalSync/prompt.omp.json")) {
+    $ompConfig = "$terminalSync/prompt.omp.json"
+}
 if ((Test-Command oh-my-posh) -and (Test-Path -LiteralPath $ompConfig)) {
     oh-my-posh init pwsh --config $ompConfig | Invoke-Expression
 }
