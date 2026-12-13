@@ -2,7 +2,6 @@
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_CUSTOM="$HOME/.config/zsh"
 ZSH_THEME="spaceship-prompt/spaceship"
-
 for zsh_config in \
   "$ZSH_CUSTOM/brew_env.zsh" \
   "$ZSH_CUSTOM/env.zsh" \
@@ -19,6 +18,11 @@ plugins=(
   command-not-found
 )
 
+typeset -g _shared_theme="$HOME/.config/wezterm/terminal-sync"
+if [[ -n $WSL_DISTRO_NAME && -r $_shared_theme/prompt.omp.json ]] && (( $+commands[oh-my-posh] )); then
+  ZSH_THEME=""
+fi
+
 source $ZSH/oh-my-zsh.sh
 
 for zsh_config in \
@@ -31,3 +35,43 @@ for zsh_config in \
 do
   [ -r "$zsh_config" ] && source "$zsh_config"
 done
+
+# Use validated colour values only. Never source code from the Windows mount.
+function _load_terminal_roles() {
+  local key value pair style
+  local -A roles
+  while IFS='=' read -r key value; do
+    [[ $key =~ '^[a-zA-Z]+$' && $value =~ '^#[0-9a-fA-F]{6}$' ]] && roles[$key]=$value
+  done < "$_shared_theme/roles.txt"
+  [[ -n $roles[Command] && -n $roles[Selection] ]] || return 0
+  ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=$roles[InlinePrediction]"
+  zle_highlight+=("region:bg=$roles[Selection],fg=$roles[Default]")
+  if (( $+parameters[FAST_HIGHLIGHT_STYLES] )); then
+    local prefix=$FAST_THEME_NAME
+    for pair in command:Command builtin:Command function:Command alias:Command single-hyphen-option:Parameter double-hyphen-option:Parameter single-quoted-argument:String double-quoted-argument:String variable:Variable comment:Comment unknown-token:Error; do
+      key=${pair%%:*}
+      value=${pair#*:}
+      FAST_HIGHLIGHT_STYLES[$prefix$key]="fg=$roles[$value]"
+    done
+  fi
+  if [[ -r $_shared_theme/fzf.txt ]]; then
+    style=$(<"$_shared_theme/fzf.txt")
+    if [[ $style =~ '^--color=[a-zA-Z0-9+#,:-]+$' ]]; then
+      export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS $style"
+      zstyle ':fzf-tab:*' fzf-flags --bind=tab:accept
+    fi
+  fi
+}
+if [[ -n $WSL_DISTRO_NAME && -r $_shared_theme/roles.txt ]]; then
+  _load_terminal_roles
+fi
+unfunction _load_terminal_roles
+if [[ -z $ZSH_THEME && -n $WSL_DISTRO_NAME ]]; then
+  if _omp_init=$(oh-my-posh init zsh --config "$_shared_theme/prompt.omp.json"); then
+    eval "$_omp_init"
+  else
+    PROMPT='%n@%m %1~ %# '
+  fi
+  unset _omp_init
+fi
+unset _shared_theme
