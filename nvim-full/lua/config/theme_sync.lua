@@ -83,7 +83,19 @@ function M.read_active_scheme()
   return state
 end
 
+local shared = vim.fn.expand("~/.config/wezterm/terminal-sync/editor.json")
+
 function M.current()
+  if vim.env.WSL_DISTRO_NAME and vim.fn.filereadable(shared) == 1 then
+    local ok, state = pcall(function()
+      return vim.json.decode(table.concat(vim.fn.readfile(shared), "\n"))
+    end)
+    if ok and type(state) == "table" and type(state.palette) == "table" and state.palette.base then
+      local palette = vim.tbl_extend("force", cold_grey_palette, state.palette)
+      return { colorscheme = "catppuccin", flavour = "macchiato", palette = palette,
+        color_overrides = { all = palette }, wezterm_theme = state.theme }
+    end
+  end
   local state = M.read_active_scheme()
   local key = vim.trim(string.lower(state.theme or default_theme_name))
   local selected = vim.deepcopy(theme_mapping[key] or theme_mapping[string.lower(default_theme_name)])
@@ -132,6 +144,17 @@ function M.watch(callback)
     return nil
   end
 
+  if vim.env.WSL_DISTRO_NAME and vim.fn.filereadable(shared) == 1 then
+    -- The adapter atomically replaces the file, so watch the path across renames.
+    local poll = vim.uv.new_fs_poll()
+    if poll then
+      watcher = poll
+      poll:start(shared, 2000, vim.schedule_wrap(function(err)
+        if not err then callback() end
+      end))
+      return
+    end
+  end
   local path = active_scheme_path
   fs_event:start(path, {}, vim.schedule_wrap(function(err)
     if err then
