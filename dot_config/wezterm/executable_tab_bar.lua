@@ -66,6 +66,58 @@ local function tab_bar_background(colors)
 	return "rgba(0, 0, 0, 0)"
 end
 
+-- The WSL console can drop image escapes. Paint only the reserved cells of the
+-- initial welcome screen, directly in WezTerm, after the console has drawn it.
+local function png_base64(data)
+	local abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	local function letter(n)
+		local k = math.floor(n) % 64 + 1
+		return abc:sub(k, k)
+	end
+	local out = {}
+	for i = 1, #data, 3 do
+		local a, b, c = data:byte(i, i + 2)
+		local v = a * 65536 + (b or 0) * 256 + (c or 0)
+		out[#out + 1] = letter(v / 262144) .. letter(v / 4096)
+			.. (b and letter(v / 64) or "=") .. (c and letter(v) or "=")
+	end
+	return table.concat(out)
+end
+
+local function paint_welcome(pane)
+	if not wezterm.target_triple:find("windows") or wezterm.GLOBAL.welcome_done then return end
+	local tries = (wezterm.GLOBAL.welcome_ticks or 0) + 1
+	wezterm.GLOBAL.welcome_ticks = tries
+	if tries > 48 then wezterm.GLOBAL.welcome_done = true; return end
+	if pane:is_alt_screen_active() then return end
+	local size = pane:get_dimensions()
+	if size.cols < 68 or size.viewport_rows < 15 then return end
+	local lines = {}
+	for line in (pane:get_lines_as_text() .. "\n"):gmatch("([^\n]*)\n") do
+		lines[#lines+1] = line
+		if #lines >= 17 then break end
+	end
+	for row = 1, 6 do
+		local function label(offset, text)
+			return (lines[row + offset] or ""):match("^%s+" .. text .. "%s+")
+		end
+		if (lines[row] or ""):match("^%s+%S+@%S+") and label(2,"OS")
+			and label(3,"Kernel") and label(4,"CPU") and label(5,"Shell")
+			and label(6,"RAM") and (lines[row+8] or ""):find("●",1,true) then
+			if row + 11 > size.viewport_rows then return end
+			local file = io.open(wezterm.home_dir .. "/.config/wezterm/frieren.png", "rb")
+			if not file then return end
+			local data = file:read("*a")
+			file:close()
+			if data:sub(1,8) ~= "\137PNG\r\n\26\n" or #data > 1048576 then return end
+			pane:inject_output(("\27\55\27[%d;5H\27]1337;File=inline=1;width=20;height=11;preserveAspectRatio=1:%s\7\27\56")
+				:format(math.max(1,row-1), png_base64(data)))
+			wezterm.GLOBAL.welcome_done = true
+			return
+		end
+	end
+end
+
 function M.setup(config)
 	local colors = resolve_scheme_colors(config)
 	local transparent = "rgba(0, 0, 0, 0)"
@@ -110,6 +162,11 @@ function M.setup(config)
 	}
 
 	wezterm.on("update-status", function(window, pane)
+		local ok, err = pcall(paint_welcome, pane)
+		if not ok and not wezterm.GLOBAL.welcome_done then
+			wezterm.GLOBAL.welcome_done = true
+			wezterm.log_error("Welcome image: " .. tostring(err))
+		end
 		local active_key_table = window:active_key_table()
 		local vi_mode = wezterm_vim.current_vi_mode(pane)
 		local vi_label = vi_mode
