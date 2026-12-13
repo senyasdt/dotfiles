@@ -31,6 +31,9 @@ function M.is_solid()
 end
 
 function M.backdrop(overrides)
+  if vim.env.WSL_DISTRO_NAME and vim.fn.filereadable(vim.fn.expand("~/.config/wezterm/terminal-sync/editor.json")) == 1 then
+    return { blend = 100, transparent = true }
+  end
   local defaults = {
     bg = fallback_bg,
     blend = M.is_solid() and 50 or 100,

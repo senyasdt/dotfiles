@@ -167,4 +167,55 @@ function M.watch(callback)
   return watcher
 end
 
+-- Terminal Themes: apply after LazyVim and late popup highlight overrides.
+if vim.env.WSL_DISTRO_NAME and vim.fn.filereadable(shared) == 1 then
+  local group = vim.api.nvim_create_augroup("TerminalThemePanels", { clear = true })
+  local function refresh()
+    local c = M.current().palette or {}
+    local panel = "#303339"
+    local real = vim.uv.fs_realpath(shared)
+    if real then
+      local f = io.open(vim.fn.fnamemodify(real, ":h:h") .. "/panel-tone.txt", "r")
+      if f then
+        local value = f:read("*l") or ""
+        f:close()
+        panel = value:match("^#%x%x%x%x%x%x$") or panel
+      end
+    end
+    local function tint(name, bg, fg)
+      local h = vim.api.nvim_get_hl(0, { name = name, link = false })
+      h.bg, h.ctermbg, h.blend = bg, "NONE", 0
+      if fg then h.fg = fg end
+      vim.api.nvim_set_hl(0, name, h)
+    end
+    for _, name in ipairs({ "Normal", "NormalNC", "EndOfBuffer", "SignColumn", "SnacksDashboard",
+      "SnacksDashboardNormal", "SnacksDashboardNormalNC", "SnacksDashboardBorder" }) do
+      tint(name, "NONE")
+    end
+    for _, prefix in ipairs({ "SnacksPicker", "SnacksPickerInput", "SnacksPickerPreview",
+      "SnacksPickerList", "SnacksPickerBox", "SnacksPickerLayout" }) do
+      for _, suffix in ipairs({ "", "Normal", "NormalNC", "Border", "Title", "Footer", "Win", "EndOfBuffer" }) do
+        tint(prefix .. suffix, "NONE")
+      end
+    end
+    for _, name in ipairs({ "NormalFloat", "FloatBorder", "FloatTitle", "FloatFooter",
+      "WhichKeyNormal", "WhichKeyBorder", "WhichKeyTitle", "WhichKeyFooter", "Pmenu" }) do
+      tint(name, panel)
+    end
+    tint("WhichKeyDesc", panel, c.text)
+    tint("WhichKeyGroup", panel, c.blue)
+    tint("WhichKey", panel, c.teal)
+    tint("SnacksPickerListCursorLine", c.surface0 or "#414d61")
+    tint("PmenuSel", c.surface0 or "#414d61")
+    vim.api.nvim_set_hl(0, "SnacksBackdrop", { bg = "NONE", blend = 100 })
+  end
+  local function later()
+    vim.schedule(refresh)
+    vim.defer_fn(refresh, 380)
+  end
+  vim.api.nvim_create_autocmd({ "VimEnter", "UIEnter", "ColorScheme" }, { group = group, callback = later })
+  vim.api.nvim_create_autocmd("FileType", { group = group, pattern = { "snacks_picker*", "snacks_dashboard", "which-key" }, callback = later })
+  later()
+end
+
 return M
