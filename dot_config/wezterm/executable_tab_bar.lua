@@ -66,6 +66,129 @@ local function tab_bar_background(colors)
 	return "rgba(0, 0, 0, 0)"
 end
 
+-- Shared tracks are [row, column, ANSI foreground, eight glyphs].
+-- Only touch a complete banner. ConPTY can restore an older frame after Vim.
+local fish
+local welcome_marker = wezterm.home_dir .. "/.config/wezterm/welcome.disabled"
+
+local function welcome_hidden()
+	local f = io.open(welcome_marker, "r")
+	if not f then return false end
+	f:close()
+	return true
+end
+
+local function load_fish()
+	local dir = wezterm.home_dir .. "/.config/wezterm/"
+	local file = assert(io.open(dir .. "goldfish.json", "r"))
+	local data = file:read("*a")
+	file:close()
+	local motion = wezterm.json_parse(data)
+	local base = {}
+	motion.art = {}
+	local colors = {33,36,34,35,31}
+	for line in io.lines(dir .. "goldfish.txt") do
+		motion.art[#base+1] = line:gsub("%c",""):gsub("%$([1-5])",function(n)
+			return "\27[1;" .. colors[tonumber(n)] .. "m"
+		end)
+		base[#base+1] = (line:gsub("\r$", ""):gsub("%$[1-5]", "") .. (" "):rep(24)):sub(1,24)
+	end
+	assert(#base == 16)
+	motion.frames = {}
+	for i = 1, 8 do
+		local rows = {table.unpack(base)}
+		for _, t in ipairs(motion.tracks) do
+			local y, x, ch = t[1], t[2], t[4]:sub(i,i)
+			assert(x >= 1 and x <= 24 and ch:match("^[ -~]$") and t[3] >= 31 and t[3] <= 36)
+			rows[y] = rows[y]:sub(1,x-1) .. ch .. rows[y]:sub(x+1)
+		end
+		motion.frames[i] = table.concat(rows)
+	end
+	return motion
+end
+
+local function animate_fish(pane)
+	local state = wezterm.GLOBAL
+	local key = "goldfish_" .. pane:pane_id()
+	local start = state[key]
+	if start == -1 or pane:is_alt_screen_active() then return end
+	if state[key.."_saved"] and welcome_hidden() then return end
+	local now = tonumber(wezterm.strftime("%s%3f"))
+	if not now then return end
+	local size = pane:get_dimensions()
+	if size.cols < 68 or size.viewport_rows < 19 then return end
+	local lines = {}
+	for line in (pane:get_lines_as_text() .. "\n"):gmatch("([^\n]*)\n") do
+		lines[#lines+1] = line
+		if #lines >= 20 then break end
+	end
+	local saved = state[key.."_saved"]
+	if saved then
+		state[key.."_saved"] = nil
+		if size.cols ~= saved.cols or (size.physical_top or 0) ~= saved.origin
+			or pane:get_cursor_position().y < saved.top+15 then return end
+		for i = saved.top, saved.top+15 do
+			if not lines[i] or lines[i]:find("%S") then return end
+		end
+		pane:inject_output(saved.output)
+		return
+	end
+	local top
+	for i = 1, 5 do
+		if (lines[i+6] or ""):sub(29):match("^OS%s+") and (lines[i+7] or ""):sub(29):match("^Kernel%s+")
+			and (lines[i+10] or ""):sub(29):match("^RAM%s+") then top = i; break end
+	end
+	if not top then
+		-- Allow time for the first login or a short ConPTY repaint.
+		local misses = (state[key.."_miss"] or 0) + 1
+		state[key.."_miss"] = misses
+		if misses >= 40 then state[key] = -1 end
+		return
+	end
+	if #lines < top+15 or pane:get_cursor_position().y < top+15 then return end
+	fish = fish or load_fish()
+	local rows = {}
+	for i = top, top+15 do rows[#rows+1] = (lines[i] .. (" "):rep(26)):sub(3,26) end
+	local banner = table.concat(rows)
+	local current
+	for i, frame in ipairs(fish.frames) do if frame == banner then current = i; break end end
+	if not current then return end
+	if welcome_hidden() then
+		-- Only erase verified welcome rows. Never replay escape sequences from the pane.
+		local clear, restore = {"\27".."7"}, {"\27".."7"}
+		for j = 1,16 do
+			local pos = ("\27[%d;1H"):format(top+j-1)
+			local info = lines[top+j-1]:sub(29):gsub("%c","")
+			if j == 5 then
+				info = "\27[36m"..info
+			elseif j >= 7 and j <= 11 then
+				info = "\27[34m"..info:sub(1,8).."\27[0m"..info:sub(9)
+			elseif j == 13 then
+				info = ""
+				for c = 8,1,-1 do info = info.."\27[38;5;"..c.."m● " end
+			elseif info:find("%S") then return end
+			clear[#clear+1] = pos.."\27[2K"
+			restore[#restore+1] = pos.."  "..fish.art[j].."\27[0m\27[29G"..info.."\27[0m"
+		end
+		state[key.."_saved"] = {top=top, cols=size.cols, origin=size.physical_top or 0,
+			output=table.concat(restore).."\27".."8"}
+		pane:inject_output(table.concat(clear).."\27".."8")
+		return
+	end
+	if not start then start = now; state[key] = now end
+	local index = math.floor((now-start)/fish.frameMs) % 8 + 1
+	if current == index then return end
+	local out = { "\27" .. "7" }
+	for _, t in ipairs(fish.tracks) do
+		local ch = t[4]:sub(index,index)
+		if t[4]:sub(current,current) ~= ch then
+			out[#out+1] = ("\27[%d;%dH\27[1;%dm%s"):format(top+t[1]-1, 2+t[2], t[3], ch)
+		end
+	end
+	out[#out+1] = "\27" .. "8"
+	pane:inject_output(table.concat(out))
+end
+
 function M.setup(config)
 	local colors = resolve_scheme_colors(config)
 	local transparent = "rgba(0, 0, 0, 0)"
@@ -109,7 +232,30 @@ function M.setup(config)
 		},
 	}
 
+	wezterm.on("toggle-welcome", function(window, pane)
+		local enable = welcome_hidden()
+		local ok, err
+		if enable then
+			ok, err = os.remove(welcome_marker)
+		else
+			local f
+			f, err = io.open(welcome_marker, "w")
+			if f then ok, err = f:close() end
+		end
+		if not ok then
+			window:toast_notification("WezTerm", tostring(err), nil, 3000)
+			return
+		end
+		window:toast_notification("WezTerm", enable and "Заставка включена" or "Заставка отключена", nil, 1500)
+		animate_fish(pane)
+	end)
+
 	wezterm.on("update-status", function(window, pane)
+		local ok, err = pcall(animate_fish, pane)
+		if not ok and not wezterm.GLOBAL.fish_error then
+			wezterm.GLOBAL.fish_error = true
+			wezterm.log_error("Goldfish: " .. tostring(err))
+		end
 		local active_key_table = window:active_key_table()
 		local vi_mode = wezterm_vim.current_vi_mode(pane)
 		local vi_label = vi_mode

@@ -1,3 +1,4 @@
+{{ if ne .chezmoi.os "windows" }}
 [".config/zsh/plugins/fast-syntax-highlighting"]
 type = "archive"
 url = "https://github.com/zdharma-continuum/fast-syntax-highlighting/archive/master.tar.gz"
@@ -28,3 +29,4 @@ url = "https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz"
 exact = true
 stripComponents = 1
 refreshPeriod = "672h"
+{{ end }}

@@ -96,7 +96,7 @@ wezterm.on("format-window-title", function()
 end)
 
 -- ───────────────────────────── Random background ────────────────
-local cached_bg = nil
+local cached_bg = wezterm.GLOBAL.session_wallpaper
 
 local function random_background(dir)
 	if cached_bg then
@@ -122,6 +122,7 @@ local function random_background(dir)
 
 	math.randomseed(os.time())
 	cached_bg = files[math.random(#files)]
+	wezterm.GLOBAL.session_wallpaper = cached_bg
 	return cached_bg
 end
 
@@ -130,6 +131,71 @@ local home = wezterm.home_dir
 local background_dir = home .. "/.config/wezterm/backgrounds"
 
 local bg = random_background(background_dir)
+
+-- WezTone v1. Only gui-startup and explicit background switches sample an image.
+local tone_file = home .. "/.config/wezterm/panel-tone.txt"
+local function sample_tone(image)
+    local path = (image or ""):gsub(".", function(c) return string.format("%02X",c:byte()) end)
+    local script = [==[
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.Drawing
+$p=[Text.Encoding]::UTF8.GetString([byte[]]@([regex]::Matches('IMAGEHEX','..') | ForEach-Object {[Convert]::ToByte($_.Value,16)}))
+if(!$p){
+  $p=Join-Path $env:APPDATA 'Microsoft\Windows\Themes\TranscodedWallpaper'
+  if(!(Test-Path -LiteralPath $p)){ $p=(Get-ItemProperty 'HKCU:\Control Panel\Desktop').WallPaper }
+}
+$im=[Drawing.Image]::FromFile($p)
+try {
+  $thumb=[Drawing.Bitmap]::new(32,32)
+  $g=[Drawing.Graphics]::FromImage($thumb)
+  $g.InterpolationMode='HighQualityBilinear'
+  $g.Clear([Drawing.Color]::FromArgb(36,39,45))
+  $g.DrawImage($im,0,0,32,32)
+  $r=$b=$green=0
+  for($y=0;$y -lt 32;$y++){for($x=0;$x -lt 32;$x++){
+    $c=$thumb.GetPixel($x,$y)
+    $r+=$c.R; $green+=$c.G; $b+=$c.B
+  }}
+  '{0:X2}{1:X2}{2:X2}' -f [int]($r/1024),[int]($green/1024),[int]($b/1024)
+} finally { if($g){$g.Dispose()}; if($thumb){$thumb.Dispose()}; $im.Dispose() }
+]==]
+    script = script:gsub("IMAGEHEX", path)
+    local ok, out = wezterm.run_child_process({
+        (os.getenv("SystemRoot") or "C:/Windows") .. "/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script
+    })
+    local hex = ok and out:match("^%s*(%x%x%x%x%x%x)%s*$")
+    return hex or "45474D"
+end
+local function panel_color(rgb, image)
+    local result = "#"
+    local alpha = image and 0.9 or (1-window_background_opacity)
+    local base = solid_background_color:match("^#(%x%x%x%x%x%x)$") or "24272D"
+    for i=1,5,2 do
+        local function channel(s) return tonumber(s:sub(i,i+1),16) end
+        local seen = alpha*channel(rgb)+(1-alpha)*channel(base)
+        local neutral = channel("292C32")
+        result = result .. string.format("%02X", math.floor(neutral+math.max(-7,math.min(15,(seen-neutral)*0.24))+0.5))
+    end
+    return result
+end
+local function refresh_panel(use_image, force)
+    if not wezterm.target_triple:find("windows") then return end
+    local image = use_image and bg or nil
+    local key = image or "desktop"
+    if force or wezterm.GLOBAL.tone_key ~= key then
+        wezterm.GLOBAL.tone_rgb = sample_tone(image)
+        wezterm.GLOBAL.tone_key = key
+    end
+    local color = panel_color(wezterm.GLOBAL.tone_rgb, image)
+    wezterm.GLOBAL.panel_tone = color
+    local f = io.open(tone_file,"w")
+    if f then f:write(color,"\n"); f:close() end
+end
+if wezterm.target_triple:find("windows") then
+    config.command_palette_bg_color = wezterm.GLOBAL.panel_tone or "#303339"
+end
+
 local image_background = bg and {
 	{ source = { File = bg }, opacity = 0.9 },
 } or nil
@@ -171,6 +237,7 @@ wezterm.on("toggle-background-mode", function(window, pane)
 		window:toast_notification("wezterm", "failed to write background mode", nil, 3000)
 		return
 	end
+	pcall(refresh_panel, next_mode == "image", false)
 	window:perform_action(act.ReloadConfiguration, pane)
 end)
 
@@ -300,6 +367,7 @@ end)
 
 -- ───────────────────────── Window on startup  ────────────────────
 wezterm.on("gui-startup", function(cmd)
+	local sampled = pcall(refresh_panel, not is_solid_background_mode, true)
 	-- Only wrap the GUI's initial local login, never new tabs or explicit commands.
 	cmd = cmd or {}
 	if (not cmd.args or #cmd.args == 0) and (not cmd.domain or cmd.domain == "DefaultDomain") and not config.default_prog then
@@ -323,6 +391,9 @@ exec "${SHELL:-/bin/sh}" -l]=], "wezterm", dir }
 	end
 	local tab, pane, window = wezterm.mux.spawn_window(cmd)
 	local gui_window = window:gui_window()
+    if sampled and wezterm.GLOBAL.panel_tone and config.command_palette_bg_color ~= wezterm.GLOBAL.panel_tone then
+        gui_window:perform_action(act.ReloadConfiguration, pane)
+    end
 
 	-- Native fullscreen opens a separate macOS Space. Keep the window managed
 	-- by AeroSpace on the current workspace instead.

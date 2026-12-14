@@ -34,7 +34,7 @@ Assert ((Get-Content -LiteralPath (Join-Path $fixture '.config\wezterm\backgroun
 $c=Get-Content -LiteralPath $code -Raw|ConvertFrom-Json
 Assert ($c.'editor.tabSize' -eq 3 -and $c.'custom.flag' -eq 'keep') 'unrelated editor settings preserved'
 Assert ($c.'workbench.colorCustomizations'.'[Other Theme]'.'editor.background' -eq '#010203') 'other theme preserved'
-Assert ($c.'workbench.colorTheme' -eq 'Default Dark Modern') 'native editor theme'
+Assert ($c.'workbench.colorTheme' -eq 'Dark Modern') 'native editor theme'
 $t=Get-Content -LiteralPath $term -Raw|ConvertFrom-Json
 Assert ($t.defaultProfile -eq 'keep-profile' -and $t.keybindings[0].keys -eq 'ctrl+k') 'terminal launch and keys preserved'
 Assert ($t.profiles.list[0].backgroundImage -eq 'keep.png' -and $t.profiles.list[0].commandline -eq 'keep.exe') 'terminal picture and command preserved'

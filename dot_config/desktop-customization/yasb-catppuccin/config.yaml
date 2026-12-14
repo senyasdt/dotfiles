@@ -96,6 +96,7 @@ bars:
       left: []
       center:
       - dock_library
+      - dock_explorer
       - taskbar
       right: []
 widgets:
@@ -105,9 +106,10 @@ widgets:
       label: ↻
       class_name: services-widget
       tooltip: true
-      tooltip_label: 'ЛКМ: перезапустить помощники · ПКМ: меню запуска/остановки, AHK и Vial'
+      tooltip_label: 'ЛКМ: перезапустить помощники · СКМ: перезапустить YASB · ПКМ: меню управления'
       callbacks:
         on_left: exec "__BRIDGE__\DesktopBridge.exe" --service RestartAll
+        on_middle: exec "C:\Program Files\YASB\yasbc.exe" reload
         on_right: exec "__BRIDGE__\DesktopBridge.exe" --menu services
   vpn_domain_submit:
     type: yasb.custom.CustomWidget
@@ -253,6 +255,9 @@ widgets:
       search_placeholder: Все приложения · начни вводить название
       app_icon_size: 56
       group_apps: true
+      callbacks:
+        on_left: exec "__USERPROFILE__\AppData\Local\FlowLauncher\Flow.Launcher.exe"
+        on_right: toggle_launchpad
       window:
         width: 1040
         height: 720
@@ -268,6 +273,17 @@ widgets:
       keybindings:
       - keys: alt+f12
         action: toggle_launchpad
+  dock_explorer:
+    type: yasb.custom.CustomWidget
+    options:
+      label: "\uf07c"
+      class_name: quick-launch-widget
+      tooltip: true
+      tooltip_label: Проводник
+      callbacks:
+        on_left: exec explorer.exe
+      exec_options:
+        use_shell: false
   dock_library:
     type: yasb.launchpad.LaunchpadWidget
     options:
@@ -275,6 +291,9 @@ widgets:
       search_placeholder: Все приложения · начни вводить название
       app_icon_size: 56
       group_apps: true
+      callbacks:
+        on_left: exec "__USERPROFILE__\AppData\Local\FlowLauncher\Flow.Launcher.exe"
+        on_right: toggle_launchpad
       window:
         width: 1040
         height: 720
@@ -439,17 +458,20 @@ widgets:
   taskbar:
     type: yasb.taskbar.TaskbarWidget
     options:
+      grouping:
+        enabled: true
+        show_count: false
       icon_size: 32
       tooltip: true
-      monitor_exclusive: true
+      monitor_exclusive: false
       # Keep apps from other komorebi workspaces in the dock.
       show_only_visible: false
-      strict_filtering: true
+      strict_filtering: false
       # YASB 2.0.7 can run a queued empty-hide after a window was added.
       # DesktopBridge owns hiding the entire dock instead.
       hide_empty: false
       animation:
-        enabled: true
+        enabled: false
         duration: 140
       preview:
         enabled: true

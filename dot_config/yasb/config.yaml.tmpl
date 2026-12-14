@@ -85,9 +85,10 @@ widgets:
       label: "\uf021"
       class_name: "win-button-widget"
       tooltip: true
-      tooltip_label: "LMB: restart daemons\nRMB: start/stop/restart menu"
+      tooltip_label: 'ЛКМ: перезапустить помощники · СКМ: перезапустить YASB · ПКМ: меню управления'
       callbacks:
         on_left: 'exec wscript.exe "%USERPROFILE%\.config\run-hidden.vbs" "%USERPROFILE%\.config\restart-daemons.cmd"'
+        on_middle: exec "C:\Program Files\YASB\yasbc.exe" reload
         on_right: 'exec powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "%USERPROFILE%\.config\yasb\scripts\show_daemon_menu.ps1"'
   language:
     type: "yasb.language.LanguageWidget"

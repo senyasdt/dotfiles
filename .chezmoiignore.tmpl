@@ -1,6 +1,7 @@
 {{- $profiles := splitList "," (env "CHEZMOI_PROFILES" | default "full") -}}
 
 # Repo metadata
+Restore-HOMEPC.cmd
 archive/**
 README.md
 AGENTS.md
@@ -47,6 +48,11 @@ komorebi.json
 
 # Unix-only targets
 {{- if eq .chezmoi.os "windows" }}
+{{- if and (has "full" $profiles) (has "desktop" $profiles) }}
+# The Windows restore creates junctions without Developer Mode.
+AppData/Local/nvim
+AppData/Local/nvim-lite
+{{- end }}
 .config/yamusic-tui/**
 .zshrc
 .config/nvim
@@ -68,6 +74,8 @@ decrypt-private-key.sh
 .config/karabiner/**
 AppData/Local/Packages/Microsoft.WindowsTerminal_8wekyb3d8bbwe/**
 AppData/Roaming/FlowLauncher/**
+AppData/Roaming/vial-helper/**
+AppData/Roaming/zmk-yasb/**
 .config/autohotkey/**
 .config/desktop-customization/**
 .config/open-app-library.cmd
@@ -91,11 +99,14 @@ komorebi.json
 {{- end }}
 
 
-# The optional profile owns these live outputs. Apply it through Manage.ps1.
+# Start-Session.ps1 owns both HID daemons.
+AppData/Roaming/Microsoft/Start Menu/Programs/Startup/vial-helperd.cmd
+AppData/Roaming/Microsoft/Start Menu/Programs/Startup/zmk-helperd.cmd
+
+# Only YASB layout and styles are profile outputs. The AHK target is managed by a template.
 {{- if eq (env "WINDOWS_DESKTOP_THEME" | default .windowsDesktop.theme) "catppuccin" }}
 .config/yasb/config.yaml
 .config/yasb/styles.css
-.config/autohotkey/mydockfinder-hotkeys.ahk
 {{- end }}
 
 .config/desktop-customization/yasb-catppuccin/private/**

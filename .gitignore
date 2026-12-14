@@ -20,6 +20,8 @@ dot_config/desktop-customization/komorebi-runtime/
 nvim-full/.tmp-state/
 nvim.log
 nvim-full/nvim.log
+__pycache__/
+*.pyc
 
 dot_config/navi/empty_navi.log
 dot_config/wezterm/active_scheme.toml

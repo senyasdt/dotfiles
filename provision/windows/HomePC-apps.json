@@ -1,0 +1,18 @@
+{
+  "winget": [
+    "Google.Chrome", "Microsoft.PowerToys", "Microsoft.VisualStudioCode",
+    "Telegram.TelegramDesktop", "GitHub.cli", "GoLang.Go", "astral-sh.uv",
+    "Python.Python.3.12", "Microsoft.DotNet.DesktopRuntime.8",
+    "OpenAI.ChatGPT", "Anthropic.Claude", "Multica.MulticaDesktop",
+    "Discord.Discord", "Obsidian.Obsidian", "PuTTY.PuTTY",
+    "MullvadVPN.MullvadBrowser", "Yandex.Browser", "Yandex.Disk", "Yandex.Music",
+    "BlenderFoundation.Blender", "Unity.UnityHub", "KiCad.KiCad",
+    "SoftFever.OrcaSlicer", "Prusa3D.PrusaSlicer", "RaspberryPiFoundation.RaspberryPiImager",
+    "AivarAnnamaa.Thonny", "ArtCraft.CraftLauncher", "ArtCraft.LightCraft",
+    "FinalWire.AIDA64.Extreme", "CPUID.CPU-Z.MSI", "Klocman.BulkCrapUninstaller",
+    "AntibodySoftware.WizTree", "RARLab.WinRAR", "Rainmeter.Rainmeter",
+    "Valve.Steam", "Blizzard.BattleNet", "ElectronicArts.EADesktop",
+    "AmneziaVPN.AmneziaVPN", "Microsoft.WSL", "Microsoft.VisualStudio.Community"
+  ],
+  "msstore": ["9PJSDV0VPK04", "9PLM9XGG6VKS"]
+}

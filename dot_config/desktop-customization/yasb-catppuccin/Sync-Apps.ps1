@@ -76,6 +76,8 @@ try {
         $keys=@('path|'+(App-Key $path))
         if($path -match '(?i)\.lnk$' -and [IO.File]::Exists($path)){
             $link=$wsh.CreateShortcut($path)
+            # steam.exe shortcut identity is the same game as its Steam URI.
+            if([IO.Path]::GetFileName($link.TargetPath) -ieq 'steam.exe' -and $link.Arguments -match '^-applaunch\s+(\d+)$'){$keys+=('steam|'+$Matches[1])}
             if($link.TargetPath){$keys+=('target|'+(Target-Key $link.TargetPath)+'|'+$link.Arguments.Trim())}
         }elseif($path -match '^(?i)explorer\.exe\s+shell:AppsFolder\\(.+)$'){
             $keys+=('app|'+(App-Key $Matches[1]))
@@ -96,6 +98,7 @@ try {
         foreach($f in Get-ChildItem -LiteralPath $folder -Filter '*.lnk' -Recurse -File -ErrorAction Stop | Sort-Object FullName){
             if($f.DirectoryName -match '(?i)\\Startup(?:\\|$)'){continue}
             try{
+                if($f.DirectoryName -ieq (Join-Path ([Environment]::GetFolderPath('Programs')) 'Игры Steam')){continue} # Do not reimport our own Steam shortcuts.
                 $link=$wsh.CreateShortcut($f.FullName);$target=[Environment]::ExpandEnvironmentVariables([string]$link.TargetPath)
                 if($target -match '(?i)\.(exe|com|bat|cmd|ps1)$' -and $link.Arguments -notmatch '(?i)--?uninstall|^/x\s'){
                     Add-Candidate $f.BaseName $f.FullName $target
@@ -115,6 +118,7 @@ try {
             if(!$target -and $appId -notmatch '^[^\\/:]+_[^\\/:]+![^\\]+$'){continue}
             if($arguments -match '(?i)--?uninstall|^/x\s'){continue}
             $keys=if($target){@('target|'+(Target-Key $target)+'|'+$arguments.Trim())}else{@()}
+            if($target -and [IO.Path]::GetFileName($target) -ieq 'steam.exe' -and $arguments -match '^-applaunch\s+(\d+)$'){$keys+=('steam|'+$Matches[1])}
             Add-Candidate ([string]$item.Name) ('explorer.exe shell:AppsFolder\'+$appId) $target '' $keys
         }catch{$discoveryErrors.Add('AppsFolder item')}
     }
@@ -130,6 +134,10 @@ try {
             if(!$path.StartsWith('\\') -and [IO.Directory]::Exists($path) -and !$steamRoots.Contains($path)){$steamRoots.Add($path)}
         }}
     }
+    # Flow indexes the Start menu. Publish only games with a local installation.
+    $steamExe = $steamRoots | ForEach-Object { Join-Path $_ 'steam.exe' } | Where-Object { [IO.File]::Exists($_) } | Select-Object -First 1
+    $steamShortcutDirectory = Join-Path ([Environment]::GetFolderPath('Programs')) 'Игры Steam'
+    $publishSteam = !$Preview -and $steamExe -and ([IO.Path]::GetFullPath($Destination).TrimEnd('\') -ieq (Join-Path $env:USERPROFILE '.config\yasb\launchpad'))
     foreach($root in $steamRoots){
         $steamapps=Join-Path $root 'steamapps';if(![IO.Directory]::Exists($steamapps)){continue}
         foreach($manifest in Get-ChildItem -LiteralPath $steamapps -Filter 'appmanifest_*.acf' -File){
@@ -141,6 +149,20 @@ try {
             if([IO.Directory]::Exists((Join-Path $steamapps ('common\'+$dir)))){
                 $steamKeys=@(('steam|'+$id),('app|steam://rungameid/'+$id),('app|steam://run/'+$id))
                 Add-Candidate $title ('steam://rungameid/'+$id) '' 'Игры' $steamKeys
+                if ($publishSteam) {
+                    [void][IO.Directory]::CreateDirectory($steamShortcutDirectory)
+                    $safeTitle = [regex]::Replace($title, '[<>:"/\\|?*\x00-\x1f]', ' ').Trim().TrimEnd('.')
+                    if (!$safeTitle) { $safeTitle = $id }
+                    $linkPath = Join-Path $steamShortcutDirectory ($safeTitle + '.lnk')
+                    $link = $wsh.CreateShortcut($linkPath)
+                    if (![IO.File]::Exists($linkPath) -or ($link.Description -eq ('Steam AppID ' + $id) -and $link.TargetPath -ine $steamExe)) {
+                        $link.TargetPath = $steamExe
+                        $link.Arguments = '-applaunch ' + $id
+                        $link.WorkingDirectory = Split-Path $steamExe -Parent
+                        $link.Description = 'Steam AppID ' + $id
+                        $link.Save()
+                    }
+                }
             }
         }
     }
@@ -181,6 +203,16 @@ try {
         }
     }
     $merged=Merge-Apps $current $candidates.ToArray() $identities @($state.seenTitles) @($state.seenKeys)
+    if ($original -and $merged.added.Count) {
+        $savedGroups = @{}
+        foreach ($entry in (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $PSScriptRoot 'launchpad-layout.json') | ConvertFrom-Json).entries) {
+            $savedGroups[(App-Key $entry.title)] = $entry.group
+        }
+        foreach ($app in $merged.added) {
+            $key = App-Key $app.title
+            if (!$app.group -and $savedGroups.ContainsKey($key)) { $app.group = $savedGroups[$key] }
+        }
+    }
     $summary=[ordered]@{time=[DateTimeOffset]::Now.ToString('o');before=@($current).Count;after=$merged.apps.Count;added=@($merged.added | ForEach-Object {$_.title});repaired=@($merged.repaired | ForEach-Object {$_.title});ignored=@($merged.ignored);discoveryErrors=@($discoveryErrors.ToArray());preview=[bool]$Preview}
     if($Preview){ConvertTo-Json -InputObject $summary -Depth 6;return}
     if($discoveryErrors.Count){Write-Warning 'Some launchers could not be inspected; details are in auto-sync/state.json. Existing entries are retained.'}

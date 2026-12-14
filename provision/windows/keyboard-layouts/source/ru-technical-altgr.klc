@@ -73,6 +73,8 @@ LAYOUT		;an extra '@' at the end is a dead key
 35	OEM_2		0	044e	042e	-1	-1	002f	003f	// slash physical: RU yu base, slash/question AltGr
 39	SPACE		0	0020	0020	-1	-1	0020	0020	// space
 
+53	DECIMAL		0	002e	002e	-1	-1	-1	-1	// NumPad decimal
+
 KEYNAME
 
 01	Esc

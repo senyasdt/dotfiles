@@ -75,7 +75,7 @@ if($Action -ne 'RestoreWezTerm' -and (Test-Path -LiteralPath $code)){
 if($Action -ne 'RestoreWezTerm' -and (Test-Path -LiteralPath $terminal)){
     $settings=Read-StrictJson $terminal
     $scheme=Get-Content -LiteralPath (Join-Path $root 'windows-terminal.json') -Raw|ConvertFrom-Json
-    Merge-Object $settings ([pscustomobject]@{theme='dark';profiles=[pscustomobject]@{defaults=[pscustomobject]@{colorScheme=$palette.name;opacity=88;useAcrylic=$true;font=[pscustomobject]@{face=$palette.fonts.code;size=10}}}})
+    Merge-Object $settings ([pscustomobject]@{theme='dark';profiles=[pscustomobject]@{defaults=[pscustomobject]@{colorScheme=$(if($settings.profiles.defaults.colorScheme -eq "Dotfiles Sync"){"Dotfiles Sync"}else{$palette.name});opacity=88;useAcrylic=$true;font=[pscustomobject]@{face=$palette.fonts.code;size=10}}}})
     foreach($item in $settings.profiles.list){if($item.colorScheme -eq 'Catppuccin Macchiato'){$item.colorScheme=$palette.name}}
     $schemes=@($settings.schemes|Where-Object name -NE $palette.name)+@($scheme)
     if($settings.PSObject.Properties['schemes']){$settings.schemes=$schemes}else{$settings|Add-Member -NotePropertyName schemes -NotePropertyValue $schemes}

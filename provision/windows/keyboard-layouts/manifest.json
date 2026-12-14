@@ -7,18 +7,18 @@
       "name": "English - Technical AltGr",
       "dll": "ENTECH.dll",
       "source": "source/en-technical-altgr.klc",
-      "sourceSha256": "0c49980aa8de9d28a440638e048207ab5f9bb3bcb0ac7a17f9c98d9c07aa634e",
+      "sourceSha256": "bb258717cd752f3dbd5df927fe4e0eb87e978f58f85c4a554f82fc791120b002",
       "files": [
         {
           "architecture": "x64",
           "path": "x64/ENTECH.dll",
-          "sha256": "bd193c6a063b03108ce436c408eea10f3ae7528beeeadac925b74aa3680e23dc",
+          "sha256": "b766c58882a2be0ea735c5644138648e2dca9bc315cf6a74ea7d7b58f260b307",
           "machine": 34404
         },
         {
           "architecture": "wow64",
           "path": "wow64/ENTECH.dll",
-          "sha256": "31946eaedb3631e7f0e693f5fb7eb8824dbe0eec8dfacf243da43b53790b0984",
+          "sha256": "c91259993af480626801898336bc85fe761c530f64aead78f992b7e482546d81",
           "machine": 332
         }
       ]
@@ -29,18 +29,18 @@
       "name": "Russian - Technical AltGr",
       "dll": "RUTECH.dll",
       "source": "source/ru-technical-altgr.klc",
-      "sourceSha256": "7221c6f08c31cd17a50edd520edd5af7eea19e96238da6c057b31eae3a39ae61",
+      "sourceSha256": "faab7c978826e4c94f6d4c7298c68e08640368c0944a5ebc74437942b493e951",
       "files": [
         {
           "architecture": "x64",
           "path": "x64/RUTECH.dll",
-          "sha256": "4d6086b4342633d1eac0e2a5714f39aaa05138ffe59e25a00740644f018cbc2c",
+          "sha256": "323986f54ba4ce722b3b19c4be709dcd51845210e5c9e4019eca115388b41fa8",
           "machine": 34404
         },
         {
           "architecture": "wow64",
           "path": "wow64/RUTECH.dll",
-          "sha256": "be17277686b8763e858f345c3f5f7fee2d4eda58226309e6ba98a5cdcf875548",
+          "sha256": "8b98aeec4a4b49feb9fe4e97707b349df883d08ee4e892c5cca7a37f4bb30b36",
           "machine": 332
         }
       ]

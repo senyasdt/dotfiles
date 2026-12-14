@@ -2,8 +2,8 @@
 param()
 $ErrorActionPreference='Stop'
 $runtime=Join-Path $PSScriptRoot 'runtime'
-$version='0.3.4'
-$hash='698E6E7346FF3FFD84AEE3EBF502CF036A74D4804882758B439A820E0A5983B0'
+$version='0.4.4'
+$hash='93D3ABD27DD0CF13D721B863C8FB7845476FA2F49665F0033C92F342AC646E8C'
 $name="LeopardWM-$version-x86_64-windows"
 $url="https://github.com/jcardama/LeopardWM/releases/download/v$version/$name.zip"
 if($env:PROCESSOR_ARCHITECTURE -ne 'AMD64'){throw 'This trial is pinned to Windows x64.'}

@@ -1,5 +1,8 @@
 # Keep Windows entry points usable and diffs stable across native/WSL checkouts.
 *.cmd text eol=crlf
+provision/windows/Group-Dock.py -text whitespace=cr-at-eol,-blank-at-eof
+provision/windows/UpdateCenter/** -text whitespace=cr-at-eol
+provision/windows/Sync-HomePC.py text eol=lf
 *.ahk text eol=crlf
 provision/windows/keyboard-layouts/source/*.klc -text whitespace=cr-at-eol
 provision/windows/keyboard-layouts/**/*.dll -text
@@ -12,4 +15,3 @@ dot_config/yasb/scripts/*.vbs text eol=lf
 
 # Preserve replayable patch bytes; space-only context lines are intentional.
 dot_config/desktop-customization/komorebi-scrolling/native/*.patch -text -whitespace
-dot_config/wezterm/welcome.sh text eol=lf

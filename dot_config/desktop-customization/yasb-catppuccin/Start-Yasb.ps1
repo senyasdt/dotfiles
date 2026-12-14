@@ -6,6 +6,8 @@ $ErrorActionPreference='Stop'
 $profileRoot=[Environment]::GetFolderPath('UserProfile')
 $localRoot=[Environment]::GetFolderPath('LocalApplicationData')
 $yasb=Join-Path $env:ProgramFiles 'YASB\yasb.exe'
+$groupedBar=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'YASB-Grouped-2.0.9\yasb.exe'
+if((Test-Path -LiteralPath $groupedBar) -and (Test-Path -LiteralPath $yasb) -and (Get-Item -LiteralPath $yasb).VersionInfo.FileVersion -eq '2.0.9.0'){$yasb=$groupedBar}
 $cliRoot=Join-Path $profileRoot 'scoop\apps\komorebi\current'
 $komorebic=Join-Path $cliRoot 'komorebic.exe'
 if(!(Test-Path -LiteralPath $yasb)){throw 'YASB is not installed'}

@@ -3,9 +3,14 @@ param(
     [ValidateSet('none','yasb')][string]$Bar,
     [ValidateSet('classic','catppuccin')][string]$Theme,
     [ValidateSet('Leopard','Komorebi')][string]$WindowManager,
+    [switch]$HomePC,
     [switch]$Apply
 )
 $ErrorActionPreference='Stop'
+foreach($folder in @('MyDocuments','DesktopDirectory','MyPictures')){
+    $actual=[Environment]::GetFolderPath($folder)
+    if($actual -like "$HOME\OneDrive\*"){Write-Warning "Redirected $folder -> $actual. Check local folders before restoring dotfiles."}
+}
 # PowerShell callers and update.ps1 may pass either an array or comma text.
 $Profiles=@(($Profiles -join ',').Split(',')|ForEach-Object {$_.Trim()}|Where-Object {$_})
 $profileText=$Profiles -join ','
@@ -18,8 +23,8 @@ if(-not $WindowManager){$WindowManager=if($desktop -and $Bar -eq 'yasb' -and $Th
 if($Theme -eq 'catppuccin' -and ($Bar -ne 'yasb' -or $Profiles -notcontains 'desktop')){throw 'Catppuccin requires -Bar yasb and the desktop profile'}
 if($WindowManager -eq 'Leopard' -and (-not $desktop -or $Theme -ne 'catppuccin' -or $Bar -ne 'yasb')){throw 'LeopardWM requires full,desktop with YASB Catppuccin.'}
 if(-not $Apply){
-    & (Join-Path $PSScriptRoot 'install.ps1') -Profiles $Profiles -Bar $Bar -Theme $Theme -Plan
-    Write-Host ('Desktop: '+$WindowManager+' / '+$Bar+' / '+$Theme+'. LeopardWM is pinned to 0.3.4 and verified with SHA256; existing choices are preserved until Apply.')
+    & (Join-Path $PSScriptRoot 'install.ps1') -HomePC:$HomePC -Profiles $Profiles -Bar $Bar -Theme $Theme -Plan
+    Write-Host ('Desktop: '+$WindowManager+' / '+$Bar+' / '+$Theme+'. LeopardWM is pinned to 0.4.4 and verified with SHA256; existing choices are preserved until Apply.')
     Write-Host 'Plan only. Apply will provision packages, apply chezmoi files, build helpers and register desktop startup. No game/Steam or HID-helper installer is run automatically.'
     if($desktop){Write-Host 'Technical AltGr keyboards are connected manually; see provision/windows/keyboard-layouts/README.md.'}
     return
@@ -32,10 +37,22 @@ $env:CHEZMOI_PROFILES=$profileText
 $env:WINDOWS_DESKTOP_BAR=$Bar
 $env:WINDOWS_DESKTOP_THEME=$Theme
 $env:WINDOWS_DESKTOP_WM=$WindowManager
-& (Join-Path $PSScriptRoot 'install.ps1') -Profiles $Profiles -Bar $Bar -Theme $Theme
+& (Join-Path $PSScriptRoot 'install.ps1') -HomePC:$HomePC -Profiles $Profiles -Bar $Bar -Theme $Theme
+if($HomePC){
+    if(Get-Process Flow.Launcher -ErrorAction SilentlyContinue){throw 'Exit Flow Launcher from the tray and retry.'}
+    $env:Path="$env:LOCALAPPDATA\Programs\Python\Python314;$env:ProgramFiles\dotnet;$env:ProgramFiles\PowerShell\7;"+$env:Path
+}
 chezmoi --source $source apply --exclude externals
 if($LASTEXITCODE -ne 0){throw 'chezmoi apply failed; desktop activation was not attempted.'}
 if($profileText.Split(',') -contains 'desktop'){
+    & "$PSScriptRoot/Connect-Neovim.ps1" -LocalRoot $env:LOCALAPPDATA
+    # HOMEPC components: build only for the selected desktop profile.
+    if($Theme -eq 'catppuccin'){
+        $py=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\Python\Python314\python.exe'
+        if(!(Test-Path $py)){$py='python'}
+        & $py -B (Join-Path $PSScriptRoot 'Sync-HomePC.py') --restore-components
+        if($LASTEXITCODE -ne 0){throw 'HOMEPC components failed. Close Flow and retry.'}
+    }
     & (Join-Path $PSScriptRoot 'desktop.ps1') -Action Install
     if($Theme -eq 'catppuccin'){
         $themeRoot=Join-Path ([Environment]::GetFolderPath('UserProfile')) '.config\desktop-customization\yasb-catppuccin'
@@ -57,6 +74,10 @@ if($profileText.Split(',') -contains 'desktop'){
         }
         $appearanceRoot=Join-Path ([Environment]::GetFolderPath('UserProfile')) '.config\desktop-customization\appearance'
         & (Join-Path $appearanceRoot 'Manage-Appearance.ps1') -Action Apply
+        if($HomePC){
+            & $py -I -B "$HOME\.config\wezterm\terminal_theme.py" --theme nord-cold-grey
+            if($LASTEXITCODE){throw 'Terminal palette failed'}
+        }
     }else{
         & (Join-Path $managedRoot 'komorebi-support\Start-DesktopWM.ps1')
     }

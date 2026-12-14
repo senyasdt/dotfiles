@@ -1,3 +1,6 @@
+{{- if eq (env "WINDOWS_DESKTOP_THEME" | default .windowsDesktop.theme) "catppuccin" -}}
+{{ include "dot_config/desktop-customization/yasb-catppuccin/win-launchpad.ahk" }}
+{{- else -}}
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 #UseHook true
@@ -16,3 +19,4 @@ ApplicationLibraryTap(keyName) {
     if A_PriorKey = keyName
         Run "explorer.exe shell:AppsFolder"
 }
+{{ end }}

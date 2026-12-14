@@ -87,6 +87,7 @@ end
 
 function M.setup(config)
 	local act = wezterm.action
+	table.insert(config.keys, { key = "phys:P", mods = "ALT|SHIFT", action = act.EmitEvent("toggle-welcome") })
 
 	local leader_action = wezterm.action_callback(function(window, pane)
 		if M.is_shell_process(pane) and M.is_normal_mode(pane) then

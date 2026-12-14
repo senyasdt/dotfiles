@@ -1,0 +1,11 @@
+{
+  "ID": "465374542e644ba5bcc98c2593731363",
+  "ActionKeyword": "appgrid",
+  "Name": "Библиотека приложений",
+  "Description": "Папки и значки YASB в пустом поиске Flow",
+  "Author": "Local",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "ExecuteFileName": "Flow.Launcher.Plugin.PersonalLibrary.dll",
+  "IcoPath": "library.png"
+}

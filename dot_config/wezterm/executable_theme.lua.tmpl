@@ -7,7 +7,7 @@ local theme_file = wezterm.home_dir .. "/.config/wezterm/theme"
 local active_scheme_file = wezterm.home_dir .. "/.config/wezterm/active_scheme.toml"
 local theme_dir = wezterm.home_dir .. "/.config/wezterm/themes"
 local generate_theme_script = wezterm.home_dir .. "/.config/wezterm/generate-theme-from-wallpaper.sh"
-local generate_theme_script_wsl = "~/.config/wezterm/generate-theme-from-wallpaper.sh"
+local sync_script = wezterm.home_dir .. "/.config/wezterm/terminal_theme.py"
 local default_color_scheme = "{{ .windowsDesktop.wezterm.theme }}"
 
 local function theme_name_from_path(path)
@@ -71,7 +71,8 @@ function M.load_custom_schemes()
 	for _, path in ipairs(theme_paths) do
 		local load_ok, scheme = pcall(wezterm.color.load_scheme, path)
 		if load_ok and scheme then
-			local name = scheme.metadata and scheme.metadata.name or theme_name_from_path(path)
+			local name = theme_name_from_path(path)
+			if not wezterm.target_triple:find("windows") and scheme.metadata then name = scheme.metadata.name or name end
 			schemes[name] = scheme
 		else
 			wezterm.log_error("failed to load theme: " .. path)
@@ -117,7 +118,25 @@ function M.apply(config)
 	}
 end
 
+local function sync_action(args)
+	return wezterm.action_callback(function(window, pane)
+		local cmd = { "python.exe", "-I", sync_script }
+		for _, arg in ipairs(args) do table.insert(cmd, arg) end
+		local ok, success, stdout, stderr = pcall(wezterm.run_child_process, cmd)
+		if not ok or not success then
+			local detail = ok and (stderr ~= "" and stderr or stdout) or tostring(success)
+			window:toast_notification("WezTerm", "Theme sync failed", detail, 6000)
+			return
+		end
+		window:perform_action(act.ReloadConfiguration, pane)
+		window:toast_notification("WezTerm", "Theme synced", stdout, 2000)
+	end)
+end
+
 function M.set_theme_action(theme_name)
+	if wezterm.target_triple:find("windows") then
+		return sync_action({ "--theme", theme_name })
+	end
 	return wezterm.action_callback(function(window, pane)
 		if not M.write(theme_name) then
 			window:toast_notification("wezterm", "failed to write theme", nil, 3000)
@@ -130,23 +149,9 @@ function M.set_theme_action(theme_name)
 end
 
 function M.generate_from_wallpaper_action()
+	if wezterm.target_triple:find("windows") then return sync_action({ "--generate" }) end
 	return wezterm.action_callback(function(window, pane)
-		local cmd
-
-		if wezterm.target_triple:find("windows") then
-			cmd = {
-				"wsl.exe",
-				"sh",
-				"-lc",
-				generate_theme_script_wsl,
-			}
-		else
-			cmd = {
-				"sh",
-				"-lc",
-				generate_theme_script,
-			}
-		end
+		local cmd = { "sh", "-lc", generate_theme_script }
 
 		local ok, success, stdout, stderr = pcall(wezterm.run_child_process, cmd)
 		if not ok then
@@ -187,6 +192,11 @@ function M.palette_entries(state)
 		},
 	}
 
+	if wezterm.target_triple:find("windows") then
+		table.insert(entries, { brief = "Theme | Restore previous", action = sync_action({ "--previous" }) })
+		table.insert(entries, { brief = "Theme | Sync terminals", action = sync_action({}) })
+	end
+
 	-- Keep the approved desktop palette easy to return to after theme experiments.
 	local favorite_theme = "nord-cold-grey"
 	if favorite_theme ~= state.default_color_scheme and state.custom_schemes[favorite_theme] then
@@ -199,7 +209,7 @@ function M.palette_entries(state)
 
 	local theme_names = {}
 	for name, _ in pairs(state.custom_schemes) do
-		if name ~= "generated" and name ~= favorite_theme then
+		if name ~= favorite_theme and name ~= state.default_color_scheme then
 			table.insert(theme_names, name)
 		end
 	end

@@ -99,9 +99,10 @@ widgets:
       label: 
       class_name: win-button-widget
       tooltip: true
-      tooltip_label: 'ЛКМ: перезапустить помощники · ПКМ: меню запуска/остановки, AHK и Vial'
+      tooltip_label: 'ЛКМ: перезапустить помощники · СКМ: перезапустить YASB · ПКМ: меню управления'
       callbacks:
         on_left: exec "__BRIDGE__\DesktopBridge.exe" --service RestartAll
+        on_middle: exec "C:\Program Files\YASB\yasbc.exe" reload
         on_right: exec "__BRIDGE__\DesktopBridge.exe" --menu services
   language:
     type: yasb.language.LanguageWidget

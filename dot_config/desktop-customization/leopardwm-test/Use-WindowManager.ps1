@@ -14,6 +14,8 @@ if(-not (Test-Path -LiteralPath $nativeFlag) -or -not ([IO.File]::ReadAllText($n
     $native=Join-Path ([Environment]::GetFolderPath('UserProfile')) 'scoop\apps\komorebi\current'
 }
 $yasb=Join-Path $env:ProgramFiles 'YASB\yasb.exe'
+$groupedBar=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'YASB-Grouped-2.0.9\yasb.exe'
+if((Test-Path -LiteralPath $groupedBar) -and (Test-Path -LiteralPath $yasb) -and (Get-Item -LiteralPath $yasb).VersionInfo.FileVersion -eq '2.0.9.0'){$yasb=$groupedBar}
 $yasbCli=Join-Path $env:ProgramFiles 'YASB\yasbc.exe'
 $barConfig=Join-Path ([Environment]::GetFolderPath('UserProfile')) '.config\yasb\config.yaml'
 $appConfig=Join-Path ([Environment]::GetFolderPath('ApplicationData')) 'leopardwm\config\config.toml'

@@ -18,1504 +18,1904 @@
       "order": 2
     },
     {
-      "title": "Files",
+      "title": "WezTerm",
       "group": "",
       "order": 3
     },
     {
-      "title": "WezTerm",
+      "title": "Visual Studio Code",
       "group": "",
       "order": 4
     },
     {
-      "title": "Visual Studio Code",
+      "title": "Unity Hub",
       "group": "",
       "order": 5
     },
     {
-      "title": "Unity Hub",
-      "group": "",
+      "title": "Obsidian",
+      "group": "Медиа и повседневное",
       "order": 6
     },
     {
-      "title": "Obsidian",
-      "group": "",
-      "order": 7
-    },
-    {
       "title": "Steam",
-      "group": "",
-      "order": 8
+      "group": "Игры",
+      "order": 7
     },
     {
       "title": "Blender 4.5",
       "group": "Графика и 3D",
-      "order": 9
+      "order": 8
     },
     {
       "title": "Blender 5.1",
       "group": "Графика и 3D",
-      "order": 10
-    },
-    {
-      "title": "CLIP STUDIO",
-      "group": "Графика и 3D",
-      "order": 11
+      "order": 9
     },
     {
       "title": "PureRef",
       "group": "Графика и 3D",
-      "order": 12
+      "order": 10
     },
     {
       "title": "ZBrush 2025.1",
       "group": "Графика и 3D",
-      "order": 13
+      "order": 11
     },
     {
       "title": "Google Chrome",
       "group": "",
-      "order": 14
-    },
-    {
-      "title": "ImageMagick (color depth=q16) (Ubuntu)",
-      "group": "Служебное",
-      "order": 15
-    },
-    {
-      "title": "Application Verifier (WOW)",
-      "group": "Служебное",
-      "order": 16
-    },
-    {
-      "title": "Application Verifier (X64)",
-      "group": "Служебное",
-      "order": 17
-    },
-    {
-      "title": "Debuggable Package Manager",
-      "group": "Служебное",
-      "order": 18
-    },
-    {
-      "title": "Developer Command Prompt for VS 2019",
-      "group": "Служебное",
-      "order": 19
-    },
-    {
-      "title": "Developer Command Prompt for VS 2022",
-      "group": "Служебное",
-      "order": 20
-    },
-    {
-      "title": "Developer PowerShell for VS 2019",
-      "group": "Служебное",
-      "order": 21
-    },
-    {
-      "title": "Developer PowerShell for VS 2022",
-      "group": "Служебное",
-      "order": 22
-    },
-    {
-      "title": "IDLE (Python 3.12 64-bit)",
-      "group": "Служебное",
-      "order": 23
-    },
-    {
-      "title": "Node.js command prompt",
-      "group": "Служебное",
-      "order": 24
-    },
-    {
-      "title": "Oh My Posh",
-      "group": "Служебное",
-      "order": 25
-    },
-    {
-      "title": "Tools for Desktop Apps",
-      "group": "Служебное",
-      "order": 26
-    },
-    {
-      "title": "Tools for UWP Apps",
-      "group": "Служебное",
-      "order": 27
-    },
-    {
-      "title": "Windows App Cert Kit",
-      "group": "Служебное",
-      "order": 28
-    },
-    {
-      "title": "Windows PowerShell ISE",
-      "group": "Служебное",
-      "order": 29
-    },
-    {
-      "title": "Windows Software Development Kit",
-      "group": "Служебное",
-      "order": 30
-    },
-    {
-      "title": "x64 Native Tools Command Prompt for VS 2019",
-      "group": "Служебное",
-      "order": 31
-    },
-    {
-      "title": "x64 Native Tools Command Prompt for VS 2022",
-      "group": "Служебное",
-      "order": 32
-    },
-    {
-      "title": "x64_x86 Cross Tools Command Prompt for VS 2019",
-      "group": "Служебное",
-      "order": 33
-    },
-    {
-      "title": "x64_x86 Cross Tools Command Prompt for VS 2022",
-      "group": "Служебное",
-      "order": 34
-    },
-    {
-      "title": "x86 Native Tools Command Prompt for VS 2019",
-      "group": "Служебное",
-      "order": 35
-    },
-    {
-      "title": "x86 Native Tools Command Prompt for VS 2022",
-      "group": "Служебное",
-      "order": 36
-    },
-    {
-      "title": "x86_x64 Cross Tools Command Prompt for VS 2019",
-      "group": "Служебное",
-      "order": 37
-    },
-    {
-      "title": "x86_x64 Cross Tools Command Prompt for VS 2022",
-      "group": "Служебное",
-      "order": 38
-    },
-    {
-      "title": "7-Zip Help",
-      "group": "Служебное",
-      "order": 39
-    },
-    {
-      "title": "All Applications",
-      "group": "Служебное",
-      "order": 40
-    },
-    {
-      "title": "App Recovery",
-      "group": "Служебное",
-      "order": 41
-    },
-    {
-      "title": "Calendar",
-      "group": "Служебное",
-      "order": 42
-    },
-    {
-      "title": "Catppuccin",
-      "group": "Служебное",
-      "order": 43
-    },
-    {
-      "title": "Character Map",
-      "group": "Служебное",
-      "order": 44
-    },
-    {
-      "title": "Command Prompt",
-      "group": "Служебное",
-      "order": 45
-    },
-    {
-      "title": "Contact Source IT",
-      "group": "Служебное",
-      "order": 46
-    },
-    {
-      "title": "Documentation for Desktop Apps",
-      "group": "Служебное",
-      "order": 47
-    },
-    {
-      "title": "Documentation for UWP Apps",
-      "group": "Служебное",
-      "order": 48
-    },
-    {
-      "title": "Download Free trial of M3 Multimedia Manager",
-      "group": "Служебное",
-      "order": 49
-    },
-    {
-      "title": "EA Error Reporter",
-      "group": "Служебное",
-      "order": 50
-    },
-    {
-      "title": "EA Updater",
-      "group": "Служебное",
-      "order": 51
-    },
-    {
-      "title": "File Explorer",
-      "group": "Служебное",
-      "order": 52
-    },
-    {
-      "title": "FreeCAD Website",
-      "group": "Служебное",
-      "order": 53
-    },
-    {
-      "title": "FreeCAD Wiki",
-      "group": "Служебное",
-      "order": 54
-    },
-    {
-      "title": "Git FAQs (Frequently Asked Questions)",
-      "group": "Служебное",
-      "order": 55
-    },
-    {
-      "title": "Glide",
-      "group": "Служебное",
-      "order": 56
-    },
-    {
-      "title": "Glide Private Browsing",
-      "group": "Служебное",
-      "order": 57
-    },
-    {
-      "title": "Homepage",
-      "group": "Служебное",
-      "order": 58
-    },
-    {
-      "title": "Install Additional Tools for Node.js",
-      "group": "Служебное",
-      "order": 59
-    },
-    {
-      "title": "Microsoft Edge",
-      "group": "Служебное",
-      "order": 60
-    },
-    {
-      "title": "Microsoft Support and Recovery Assistant",
-      "group": "Служебное",
-      "order": 61
-    },
-    {
-      "title": "Node.js documentation",
-      "group": "Служебное",
-      "order": 62
-    },
-    {
-      "title": "Node.js website",
-      "group": "Служебное",
-      "order": 63
-    },
-    {
-      "title": "OVGorskiy.ru",
-      "group": "Служебное",
-      "order": 64
-    },
-    {
-      "title": "People",
-      "group": "Служебное",
-      "order": 65
-    },
-    {
-      "title": "Power Automate Troubleshooter",
-      "group": "Служебное",
-      "order": 66
-    },
-    {
-      "title": "Prusa3D Github",
-      "group": "Служебное",
-      "order": 67
-    },
-    {
-      "title": "Purchase Pics Print",
-      "group": "Служебное",
-      "order": 68
-    },
-    {
-      "title": "PuTTY Manual",
-      "group": "Служебное",
-      "order": 69
-    },
-    {
-      "title": "PuTTY Web Site",
-      "group": "Служебное",
-      "order": 70
-    },
-    {
-      "title": "PyDoc (Python 3.14)",
-      "group": "Служебное",
-      "order": 71
-    },
-    {
-      "title": "Python 3.12 Manuals (64-bit)",
-      "group": "Служебное",
-      "order": 72
-    },
-    {
-      "title": "Python 3.12 Module Docs (64-bit)",
-      "group": "Служебное",
-      "order": 73
-    },
-    {
-      "title": "Python 3.14 Manuals",
-      "group": "Служебное",
-      "order": 74
-    },
-    {
-      "title": "Python 3.14 Online Documentation",
-      "group": "Служебное",
-      "order": 75
-    },
-    {
-      "title": "Python install manager",
-      "group": "Служебное",
-      "order": 76
-    },
-    {
-      "title": "Rainmeter",
-      "group": "Служебное",
-      "order": 77
-    },
-    {
-      "title": "Report a Problem with Unity",
-      "group": "Служебное",
-      "order": 78
-    },
-    {
-      "title": "Sample Desktop Apps",
-      "group": "Служебное",
-      "order": 79
-    },
-    {
-      "title": "Sample UWP Apps",
-      "group": "Служебное",
-      "order": 80
-    },
-    {
-      "title": "Source IT Website",
-      "group": "Служебное",
-      "order": 81
-    },
-    {
-      "title": "Steam Support Center",
-      "group": "Служебное",
-      "order": 82
-    },
-    {
-      "title": "Support",
-      "group": "Служебное",
-      "order": 83
-    },
-    {
-      "title": "Unistall XPPenTablet",
-      "group": "Служебное",
-      "order": 84
-    },
-    {
-      "title": "uTorrentClients",
-      "group": "Служебное",
-      "order": 85
-    },
-    {
-      "title": "Visual Studio Installer",
-      "group": "Служебное",
-      "order": 86
-    },
-    {
-      "title": "Website",
-      "group": "Служебное",
-      "order": 87
-    },
-    {
-      "title": "Win32DiskImager on the Web",
-      "group": "Служебное",
-      "order": 88
-    },
-    {
-      "title": "Windows Fax and Scan",
-      "group": "Служебное",
-      "order": 89
-    },
-    {
-      "title": "Windows Media Player Legacy",
-      "group": "Служебное",
-      "order": 90
-    },
-    {
-      "title": "Windows PowerShell ISE (x86)",
-      "group": "Служебное",
-      "order": 91
-    },
-    {
-      "title": "Windows PowerShell ISE (x86) (1)",
-      "group": "Служебное",
-      "order": 92
-    },
-    {
-      "title": "Yandex Disk",
-      "group": "Служебное",
-      "order": 93
-    },
-    {
-      "title": "Деинсталлировать Civilization VI",
-      "group": "Служебное",
-      "order": 94
-    },
-    {
-      "title": "Деинсталлировать Factorio",
-      "group": "Служебное",
-      "order": 95
-    },
-    {
-      "title": "Деинсталлировать IXION",
-      "group": "Служебное",
-      "order": 96
-    },
-    {
-      "title": "Деинсталлировать Marvels Spider Man Miles Morales",
-      "group": "Служебное",
-      "order": 97
-    },
-    {
-      "title": "Деинсталлировать PRAGMATA",
-      "group": "Служебное",
-      "order": 98
-    },
-    {
-      "title": "Деинсталлировать STAR WARS Zero Company",
-      "group": "Служебное",
-      "order": 99
-    },
-    {
-      "title": "Деинсталлировать Telegram",
-      "group": "Служебное",
-      "order": 100
-    },
-    {
-      "title": "Деинсталлировать WizTree",
-      "group": "Служебное",
-      "order": 101
-    },
-    {
-      "title": "Действие щелчком",
-      "group": "Служебное",
-      "order": 102
-    },
-    {
-      "title": "Документация AIDA64 Extreme",
-      "group": "Служебное",
-      "order": 103
-    },
-    {
-      "title": "Начало работы",
-      "group": "Служебное",
-      "order": 104
-    },
-    {
-      "title": "Новости",
-      "group": "Служебное",
-      "order": 105
-    },
-    {
-      "title": "Новости в последней версии",
-      "group": "Служебное",
-      "order": 106
-    },
-    {
-      "title": "Обновление EA app",
-      "group": "Служебное",
-      "order": 107
-    },
-    {
-      "title": "Руководство по консольной версии RAR",
-      "group": "Служебное",
-      "order": 108
-    },
-    {
-      "title": "Сайт AIDA64 Extreme в Интернете",
-      "group": "Служебное",
-      "order": 109
-    },
-    {
-      "title": "Таблица символов",
-      "group": "Служебное",
-      "order": 110
-    },
-    {
-      "title": "Техническая поддержка",
-      "group": "Служебное",
-      "order": 111
-    },
-    {
-      "title": "Техническая поддержка Microsoft Support and Recovery Assistant",
-      "group": "Служебное",
-      "order": 112
-    },
-    {
-      "title": "Удалить Papers, Please",
-      "group": "Служебное",
-      "order": 113
-    },
-    {
-      "title": "Установить Bloody WorkShop8",
-      "group": "Служебное",
-      "order": 114
-    },
-    {
-      "title": "Факсы и сканирование",
-      "group": "Служебное",
-      "order": 115
-    },
-    {
-      "title": "Центр отзывов",
-      "group": "Служебное",
-      "order": 116
+      "order": 12
     },
     {
       "title": "Baldur's Gate 3",
       "group": "Игры",
-      "order": 117
+      "order": 13
     },
     {
       "title": "Battle.net",
       "group": "Игры",
-      "order": 118
+      "order": 14
     },
     {
       "title": "EA",
       "group": "Игры",
-      "order": 119
+      "order": 15
     },
     {
       "title": "Game Bar",
       "group": "Игры",
-      "order": 120
+      "order": 16
     },
     {
       "title": "GearUP",
       "group": "Игры",
-      "order": 121
-    },
-    {
-      "title": "Manor Lords",
-      "group": "Игры",
-      "order": 122
-    },
-    {
-      "title": "Papers, Please",
-      "group": "Игры",
-      "order": 123
-    },
-    {
-      "title": "Potion Craft",
-      "group": "Игры",
-      "order": 124
-    },
-    {
-      "title": "SeleZen Games Launcher",
-      "group": "Игры",
-      "order": 125
+      "order": 17
     },
     {
       "title": "Solitaire & Casual Games",
       "group": "Игры",
-      "order": 126
+      "order": 18
     },
     {
-      "title": "The Lord of the Rings Journeys in Middle-earth",
+      "title": "Xbox",
       "group": "Игры",
-      "order": 127
-    },
-    {
-      "title": "Ubisoft Connect",
-      "group": "Игры",
-      "order": 128
-    },
-    {
-      "title": "VALORANT",
-      "group": "Игры",
-      "order": 129
-    },
-    {
-      "title": "XBOX",
-      "group": "Игры",
-      "order": 130
-    },
-    {
-      "title": "Запустить Civilization VI",
-      "group": "Игры",
-      "order": 131
-    },
-    {
-      "title": "Запустить Civilization VI DX12",
-      "group": "Игры",
-      "order": 132
-    },
-    {
-      "title": "Запустить Factorio",
-      "group": "Игры",
-      "order": 133
-    },
-    {
-      "title": "Запустить IXION",
-      "group": "Игры",
-      "order": 134
-    },
-    {
-      "title": "Запустить Marvels Spider Man Miles Morales",
-      "group": "Игры",
-      "order": 135
-    },
-    {
-      "title": "Запустить PRAGMATA",
-      "group": "Игры",
-      "order": 136
-    },
-    {
-      "title": "Запустить STAR WARS Zero Company",
-      "group": "Игры",
-      "order": 137
-    },
-    {
-      "title": "Клиент Riot",
-      "group": "Игры",
-      "order": 138
-    },
-    {
-      "title": "Riot Client",
-      "group": "Игры",
-      "order": 139
-    },
-    {
-      "title": "AMD Software꞉ Adrenalin Edition",
-      "group": "Настройки",
-      "order": 140
-    },
-    {
-      "title": "NVIDIA App",
-      "group": "Настройки",
-      "order": 141
-    },
-    {
-      "title": "NVIDIA Control Panel",
-      "group": "Настройки",
-      "order": 142
+      "order": 19
     },
     {
       "title": "Realtek Audio Console",
       "group": "Настройки",
-      "order": 143
+      "order": 20
     },
     {
       "title": "WSL Settings",
       "group": "Настройки",
-      "order": 144
+      "order": 21
     },
     {
       "title": "PowerToys (Preview)",
       "group": "Настройки",
-      "order": 145
+      "order": 22
     },
     {
       "title": "Restore previous desktop",
       "group": "Настройки",
-      "order": 146
+      "order": 23
     },
     {
       "title": "Restore YASB before MyDockFinder",
       "group": "Настройки",
-      "order": 147
-    },
-    {
-      "title": "Windhawk",
-      "group": "Настройки",
-      "order": 148
+      "order": 24
     },
     {
       "title": "YASB",
       "group": "Настройки",
-      "order": 149
+      "order": 25
     },
     {
       "title": "Архивация Windows",
       "group": "Настройки",
-      "order": 150
+      "order": 26
     },
     {
       "title": "Безопасность Windows",
       "group": "Настройки",
-      "order": 151
-    },
-    {
-      "title": "Выполнить",
-      "group": "Настройки",
-      "order": 152
-    },
-    {
-      "title": "Диспетчер задач",
-      "group": "Настройки",
-      "order": 153
-    },
-    {
-      "title": "Конфигурация системы",
-      "group": "Настройки",
-      "order": 154
-    },
-    {
-      "title": "Монитор брандмауэра Защитника Windows в режиме повышенной безопасности",
-      "group": "Настройки",
-      "order": 155
-    },
-    {
-      "title": "Монитор ресурсов",
-      "group": "Настройки",
-      "order": 156
+      "order": 27
     },
     {
       "title": "Настройки",
       "group": "Настройки",
-      "order": 157
-    },
-    {
-      "title": "Оптимизация дисков",
-      "group": "Настройки",
-      "order": 158
-    },
-    {
-      "title": "Очистка диска",
-      "group": "Настройки",
-      "order": 159
-    },
-    {
-      "title": "Панель управления",
-      "group": "Настройки",
-      "order": 160
-    },
-    {
-      "title": "Планировщик задач",
-      "group": "Настройки",
-      "order": 161
-    },
-    {
-      "title": "Просмотр событий",
-      "group": "Настройки",
-      "order": 162
-    },
-    {
-      "title": "Редактор реестра",
-      "group": "Настройки",
-      "order": 163
-    },
-    {
-      "title": "Сведения о системе",
-      "group": "Настройки",
-      "order": 164
-    },
-    {
-      "title": "Службы",
-      "group": "Настройки",
-      "order": 165
-    },
-    {
-      "title": "Управление компьютером",
-      "group": "Настройки",
-      "order": 166
+      "order": 28
     },
     {
       "title": "Administrative Tools",
       "group": "Настройки",
-      "order": 167
-    },
-    {
-      "title": "Component Services",
-      "group": "Настройки",
-      "order": 168
-    },
-    {
-      "title": "Computer Management",
-      "group": "Настройки",
-      "order": 169
-    },
-    {
-      "title": "Control Panel",
-      "group": "Настройки",
-      "order": 170
+      "order": 29
     },
     {
       "title": "dfrgui",
       "group": "Настройки",
-      "order": 171
+      "order": 30
     },
     {
       "title": "Disk Cleanup",
       "group": "Настройки",
-      "order": 172
-    },
-    {
-      "title": "DriverHub",
-      "group": "Настройки",
-      "order": 173
-    },
-    {
-      "title": "Event Viewer",
-      "group": "Настройки",
-      "order": 174
+      "order": 31
     },
     {
       "title": "iSCSI Initiator",
       "group": "Настройки",
-      "order": 175
+      "order": 32
     },
     {
       "title": "LiveCaptions",
       "group": "Настройки",
-      "order": 176
+      "order": 33
     },
     {
       "title": "Magnify",
       "group": "Настройки",
-      "order": 177
+      "order": 34
     },
     {
       "title": "Memory Diagnostics Tool",
       "group": "Настройки",
-      "order": 178
+      "order": 35
     },
     {
       "title": "Narrator",
       "group": "Настройки",
-      "order": 179
+      "order": 36
     },
     {
       "title": "ODBC Data Sources (32-bit)",
       "group": "Настройки",
-      "order": 180
+      "order": 37
     },
     {
       "title": "ODBC Data Sources (64-bit)",
       "group": "Настройки",
-      "order": 181
+      "order": 38
     },
     {
       "title": "On-Screen Keyboard",
       "group": "Настройки",
-      "order": 182
-    },
-    {
-      "title": "Performance Monitor",
-      "group": "Настройки",
-      "order": 183
-    },
-    {
-      "title": "Print Management",
-      "group": "Настройки",
-      "order": 184
+      "order": 39
     },
     {
       "title": "RecoveryDrive",
       "group": "Настройки",
-      "order": 185
+      "order": 40
     },
     {
       "title": "Registry Editor",
       "group": "Настройки",
-      "order": 186
+      "order": 41
     },
     {
       "title": "Resource Monitor",
       "group": "Настройки",
-      "order": 187
-    },
-    {
-      "title": "Run",
-      "group": "Настройки",
-      "order": 188
-    },
-    {
-      "title": "Security Configuration Management",
-      "group": "Настройки",
-      "order": 189
-    },
-    {
-      "title": "services",
-      "group": "Настройки",
-      "order": 190
+      "order": 42
     },
     {
       "title": "Steps Recorder",
       "group": "Настройки",
-      "order": 191
+      "order": 43
     },
     {
       "title": "System Configuration",
       "group": "Настройки",
-      "order": 192
+      "order": 44
     },
     {
       "title": "System Information",
       "group": "Настройки",
-      "order": 193
+      "order": 45
     },
     {
       "title": "Task Manager",
       "group": "Настройки",
-      "order": 194
-    },
-    {
-      "title": "Task Scheduler",
-      "group": "Настройки",
-      "order": 195
+      "order": 46
     },
     {
       "title": "VoiceAccess",
       "group": "Настройки",
-      "order": 196
-    },
-    {
-      "title": "Windows Defender Firewall with Advanced Security",
-      "group": "Настройки",
-      "order": 197
-    },
-    {
-      "title": "Автоматические субтитры",
-      "group": "Настройки",
-      "order": 198
-    },
-    {
-      "title": "Голосовой доступ",
-      "group": "Настройки",
-      "order": 199
-    },
-    {
-      "title": "Диск восстановления",
-      "group": "Настройки",
-      "order": 200
-    },
-    {
-      "title": "Инициатор iSCSI",
-      "group": "Настройки",
-      "order": 201
-    },
-    {
-      "title": "Инструменты Windows",
-      "group": "Настройки",
-      "order": 202
-    },
-    {
-      "title": "Источники данных ODBC (32-разрядная версия)",
-      "group": "Настройки",
-      "order": 203
-    },
-    {
-      "title": "Источники данных ODBC (64-разрядная версия)",
-      "group": "Настройки",
-      "order": 204
-    },
-    {
-      "title": "Локальная политика безопасности",
-      "group": "Настройки",
-      "order": 205
-    },
-    {
-      "title": "Системный монитор",
-      "group": "Настройки",
-      "order": 206
-    },
-    {
-      "title": "Службы компонентов",
-      "group": "Настройки",
-      "order": 207
-    },
-    {
-      "title": "Средство записи действий",
-      "group": "Настройки",
-      "order": 208
-    },
-    {
-      "title": "Средство проверки памяти Windows",
-      "group": "Настройки",
-      "order": 209
-    },
-    {
-      "title": "Управление печатью",
-      "group": "Настройки",
-      "order": 210
-    },
-    {
-      "title": "Экранная клавиатура",
-      "group": "Настройки",
-      "order": 211
-    },
-    {
-      "title": "Экранная лупа",
-      "group": "Настройки",
-      "order": 212
-    },
-    {
-      "title": "Экранный диктор",
-      "group": "Настройки",
-      "order": 213
+      "order": 47
     },
     {
       "title": "Bloody WorkShop8",
       "group": "Клавиатуры и устройства",
-      "order": 214
-    },
-    {
-      "title": "Canon Print Assistant",
-      "group": "Клавиатуры и устройства",
-      "order": 215
+      "order": 48
     },
     {
       "title": "F. L Driver",
       "group": "Клавиатуры и устройства",
-      "order": 216
+      "order": 49
     },
     {
       "title": "FL Esports",
       "group": "Клавиатуры и устройства",
-      "order": 217
-    },
-    {
-      "title": "Microsoft Keyboard Layout Creator 1.4",
-      "group": "Клавиатуры и устройства",
-      "order": 218
-    },
-    {
-      "title": "QMK MSYS",
-      "group": "Клавиатуры и устройства",
-      "order": 219
-    },
-    {
-      "title": "senyatyl-firmware (22)",
-      "group": "Клавиатуры и устройства",
-      "order": 220
+      "order": 50
     },
     {
       "title": "Vial",
       "group": "Клавиатуры и устройства",
-      "order": 221
+      "order": 51
     },
     {
       "title": "XPPenTablet",
       "group": "Клавиатуры и устройства",
-      "order": 222
+      "order": 52
     },
     {
       "title": "ZMK Studio",
       "group": "Клавиатуры и устройства",
-      "order": 223
+      "order": 53
     },
     {
       "title": "Autodesk Fusion",
       "group": "Мастерская",
-      "order": 224
-    },
-    {
-      "title": "balenaEtcher",
-      "group": "Мастерская",
-      "order": 225
-    },
-    {
-      "title": "Calculator Tools 10.0",
-      "group": "Мастерская",
-      "order": 226
-    },
-    {
-      "title": "Drawing Sheet Editor 10.0",
-      "group": "Мастерская",
-      "order": 227
-    },
-    {
-      "title": "Gerber Viewer 10.0",
-      "group": "Мастерская",
-      "order": 228
-    },
-    {
-      "title": "Image Converter 10.0",
-      "group": "Мастерская",
-      "order": 229
-    },
-    {
-      "title": "KiCad 10.0",
-      "group": "Мастерская",
-      "order": 230
-    },
-    {
-      "title": "KiCad 10.0 Command Prompt",
-      "group": "Мастерская",
-      "order": 231
+      "order": 54
     },
     {
       "title": "LycheeSlicer",
       "group": "Мастерская",
-      "order": 232
+      "order": 55
     },
     {
       "title": "OrcaSlicer",
       "group": "Мастерская",
-      "order": 233
-    },
-    {
-      "title": "PCB Editor 10.0 (standalone)",
-      "group": "Мастерская",
-      "order": 234
+      "order": 56
     },
     {
       "title": "Raspberry Pi Imager",
       "group": "Мастерская",
-      "order": 235
-    },
-    {
-      "title": "Schematic Editor 10.0 (standalone)",
-      "group": "Мастерская",
-      "order": 236
-    },
-    {
-      "title": "SD Card Formatter",
-      "group": "Мастерская",
-      "order": 237
-    },
-    {
-      "title": "Microsoft 365 Copilot",
-      "group": "Медиа и повседневное",
-      "order": 238
+      "order": 57
     },
     {
       "title": "Microsoft Teams",
       "group": "Медиа и повседневное",
-      "order": 239
-    },
-    {
-      "title": "Microsoft Teams (personal)",
-      "group": "Медиа и повседневное",
-      "order": 240
+      "order": 58
     },
     {
       "title": "Microsoft To Do",
       "group": "Медиа и повседневное",
-      "order": 241
+      "order": 59
     },
     {
       "title": "OneDrive",
       "group": "Медиа и повседневное",
-      "order": 242
+      "order": 60
     },
     {
       "title": "Outlook",
       "group": "Медиа и повседневное",
-      "order": 243
+      "order": 61
     },
     {
       "title": "Paint",
       "group": "Медиа и повседневное",
-      "order": 244
-    },
-    {
-      "title": "µTorrent",
-      "group": "Медиа и повседневное",
-      "order": 245
+      "order": 62
     },
     {
       "title": "Блокнот",
       "group": "Медиа и повседневное",
-      "order": 246
-    },
-    {
-      "title": "Заметки в Яндекс.Диске",
-      "group": "Медиа и повседневное",
-      "order": 247
+      "order": 63
     },
     {
       "title": "Записки",
       "group": "Медиа и повседневное",
-      "order": 248
+      "order": 64
     },
     {
       "title": "Звукозапись",
       "group": "Медиа и повседневное",
-      "order": 249
-    },
-    {
-      "title": "Календарь",
-      "group": "Медиа и повседневное",
-      "order": 250
+      "order": 65
     },
     {
       "title": "Калькулятор",
       "group": "Медиа и повседневное",
-      "order": 251
+      "order": 66
     },
     {
       "title": "Камера",
       "group": "Медиа и повседневное",
-      "order": 252
-    },
-    {
-      "title": "Карты",
-      "group": "Медиа и повседневное",
-      "order": 253
-    },
-    {
-      "title": "Кино и ТВ",
-      "group": "Медиа и повседневное",
-      "order": 254
+      "order": 67
     },
     {
       "title": "Медиаплеер",
       "group": "Медиа и повседневное",
-      "order": 255
+      "order": 68
     },
     {
       "title": "Ножницы",
       "group": "Медиа и повседневное",
-      "order": 256
+      "order": 69
     },
     {
       "title": "Погода",
       "group": "Медиа и повседневное",
-      "order": 257
-    },
-    {
-      "title": "Почта",
-      "group": "Медиа и повседневное",
-      "order": 258
+      "order": 70
     },
     {
       "title": "Связь с телефоном",
       "group": "Медиа и повседневное",
-      "order": 259
-    },
-    {
-      "title": "Скриншоты в Яндекс.Диске",
-      "group": "Медиа и повседневное",
-      "order": 260
-    },
-    {
-      "title": "Фотографии",
-      "group": "Медиа и повседневное",
-      "order": 261
+      "order": 71
     },
     {
       "title": "Часы",
       "group": "Медиа и повседневное",
-      "order": 262
-    },
-    {
-      "title": "Яндекс.Диск",
-      "group": "Медиа и повседневное",
-      "order": 263
+      "order": 72
     },
     {
       "title": "Яндекс Музыка",
       "group": "Медиа и повседневное",
-      "order": 264
-    },
-    {
-      "title": "Ahk2Exe",
-      "group": "Автоматизация",
-      "order": 265
+      "order": 73
     },
     {
       "title": "AutoHotkey Dash",
       "group": "Автоматизация",
-      "order": 266
+      "order": 74
     },
     {
       "title": "AutoHotkey Window Spy",
       "group": "Автоматизация",
-      "order": 267
+      "order": 75
     },
     {
       "title": "Power Automate",
       "group": "Автоматизация",
-      "order": 268
+      "order": 76
     },
     {
       "title": "AHK Script Launcher",
       "group": "Автоматизация",
-      "order": 269
+      "order": 77
     },
     {
       "title": "Git Bash",
       "group": "Разработка",
-      "order": 270
+      "order": 78
     },
     {
       "title": "Git CMD",
       "group": "Разработка",
-      "order": 271
+      "order": 79
     },
     {
       "title": "Git GUI",
       "group": "Разработка",
-      "order": 272
-    },
-    {
-      "title": "IDLE (Python 3.14)",
-      "group": "Разработка",
-      "order": 273
+      "order": 80
     },
     {
       "title": "Neovim",
       "group": "Разработка",
-      "order": 274
+      "order": 81
     },
     {
       "title": "Python 3.12 (64-bit)",
       "group": "Разработка",
-      "order": 275
-    },
-    {
-      "title": "Python 3.14",
-      "group": "Разработка",
-      "order": 276
+      "order": 82
     },
     {
       "title": "Thonny",
       "group": "Разработка",
-      "order": 277
+      "order": 83
     },
     {
       "title": "Ubuntu",
       "group": "Разработка",
-      "order": 278
-    },
-    {
-      "title": "Windows PowerShell",
-      "group": "Разработка",
-      "order": 279
+      "order": 84
     },
     {
       "title": "WSL",
       "group": "Разработка",
-      "order": 280
-    },
-    {
-      "title": "Командная строка",
-      "group": "Разработка",
-      "order": 281
+      "order": 85
     },
     {
       "title": "Терминал",
       "group": "Разработка",
-      "order": 282
-    },
-    {
-      "title": "Windows PowerShell (x86)",
-      "group": "Разработка",
-      "order": 283
+      "order": 86
     },
     {
       "title": "7-Zip File Manager",
       "group": "Система и сеть",
-      "order": 284
+      "order": 87
     },
     {
       "title": "AIDA64 Extreme",
       "group": "Система и сеть",
-      "order": 285
+      "order": 88
     },
     {
       "title": "AmneziaVPN",
       "group": "Система и сеть",
-      "order": 286
-    },
-    {
-      "title": "CrystalMark Retro Aoi Edition",
-      "group": "Система и сеть",
-      "order": 287
+      "order": 89
     },
     {
       "title": "Flow Launcher",
       "group": "Система и сеть",
-      "order": 288
+      "order": 90
     },
     {
       "title": "Microsoft Store",
       "group": "Система и сеть",
-      "order": 289
-    },
-    {
-      "title": "Pageant",
-      "group": "Система и сеть",
-      "order": 290
-    },
-    {
-      "title": "PSFTP",
-      "group": "Система и сеть",
-      "order": 291
+      "order": 91
     },
     {
       "title": "PuTTY",
       "group": "Система и сеть",
-      "order": 292
-    },
-    {
-      "title": "PuTTYgen",
-      "group": "Система и сеть",
-      "order": 293
+      "order": 92
     },
     {
       "title": "Remote Desktop Connection",
       "group": "Система и сеть",
-      "order": 294
-    },
-    {
-      "title": "Rufus",
-      "group": "Система и сеть",
-      "order": 295
+      "order": 93
     },
     {
       "title": "WinRAR",
       "group": "Система и сеть",
-      "order": 296
+      "order": 94
     },
     {
       "title": "WizTree",
       "group": "Система и сеть",
-      "order": 297
+      "order": 95
     },
     {
       "title": "Все приложения Windows",
       "group": "Система и сеть",
-      "order": 298
+      "order": 96
     },
     {
       "title": "Палитра команд",
       "group": "Система и сеть",
-      "order": 299
+      "order": 97
     },
     {
-      "title": "Проводник",
-      "group": "Система и сеть",
-      "order": 300
+      "title": "ImageMagick (color depth=q16) (Ubuntu)",
+      "group": "Служебное",
+      "order": 98
+    },
+    {
+      "title": "IDLE (Python 3.12 64-bit)",
+      "group": "Служебное",
+      "order": 99
+    },
+    {
+      "title": "Oh My Posh",
+      "group": "Служебное",
+      "order": 100
+    },
+    {
+      "title": "All Applications",
+      "group": "Служебное",
+      "order": 101
+    },
+    {
+      "title": "App Recovery",
+      "group": "Служебное",
+      "order": 102
+    },
+    {
+      "title": "Catppuccin",
+      "group": "Служебное",
+      "order": 103
+    },
+    {
+      "title": "Character Map",
+      "group": "Служебное",
+      "order": 104
+    },
+    {
+      "title": "Command Prompt",
+      "group": "Служебное",
+      "order": 105
+    },
+    {
+      "title": "EA Error Reporter",
+      "group": "Служебное",
+      "order": 106
+    },
+    {
+      "title": "Microsoft Edge",
+      "group": "Служебное",
+      "order": 107
+    },
+    {
+      "title": "Python 3.12 Module Docs (64-bit)",
+      "group": "Служебное",
+      "order": 108
+    },
+    {
+      "title": "Rainmeter",
+      "group": "Служебное",
+      "order": 109
+    },
+    {
+      "title": "Report a Problem with Unity",
+      "group": "Служебное",
+      "order": 110
+    },
+    {
+      "title": "Unistall XPPenTablet",
+      "group": "Служебное",
+      "order": 111
+    },
+    {
+      "title": "Windows Media Player Legacy",
+      "group": "Служебное",
+      "order": 112
+    },
+    {
+      "title": "Yandex Disk",
+      "group": "Служебное",
+      "order": 113
+    },
+    {
+      "title": "Действие щелчком",
+      "group": "Служебное",
+      "order": 114
+    },
+    {
+      "title": "Начало работы",
+      "group": "Служебное",
+      "order": 115
+    },
+    {
+      "title": "Обновление EA app",
+      "group": "Служебное",
+      "order": 116
+    },
+    {
+      "title": "Техническая поддержка",
+      "group": "Служебное",
+      "order": 117
+    },
+    {
+      "title": "Установить Bloody WorkShop8",
+      "group": "Служебное",
+      "order": 118
+    },
+    {
+      "title": "Центр отзывов",
+      "group": "Служебное",
+      "order": 119
+    },
+    {
+      "title": "Docker Desktop",
+      "group": "Разработка",
+      "order": 120
+    },
+    {
+      "title": "DevMachine ADE",
+      "group": "Разработка",
+      "order": 121
+    },
+    {
+      "title": "Multica",
+      "group": "",
+      "order": 122
+    },
+    {
+      "title": "BCUninstaller",
+      "group": "Настройки",
+      "order": 123
+    },
+    {
+      "title": "RustDesk",
+      "group": "Автоматизация",
+      "order": 124
+    },
+    {
+      "title": "Unity",
+      "group": "",
+      "order": 125
+    },
+    {
+      "title": "Apex Legends",
+      "group": "Игры",
+      "order": 126
+    },
+    {
+      "title": "Dead as Disco",
+      "group": "Игры",
+      "order": 127
+    },
+    {
+      "title": "Librarian: Tidy Up the Arcane Library!",
+      "group": "Игры",
+      "order": 128
+    },
+    {
+      "title": "Clip Studio Paint",
+      "group": "Графика и 3D",
+      "order": 129
+    },
+    {
+      "title": "Stellaris",
+      "group": "Игры",
+      "order": 130
+    },
+    {
+      "title": "Mullvad Browser",
+      "group": "",
+      "order": 131
+    },
+    {
+      "title": "Claude",
+      "group": "Автоматизация",
+      "order": 132
+    },
+    {
+      "title": "Copilot",
+      "group": "Служебное",
+      "order": 133
+    },
+    {
+      "title": "Claude — windows-claude",
+      "group": "",
+      "order": 134
+    },
+    {
+      "title": "Local Channels",
+      "group": "Автоматизация",
+      "order": 135
+    },
+    {
+      "title": "Aseprite",
+      "group": "Графика и 3D",
+      "order": 136
+    },
+    {
+      "title": "Heroes of Might & Magic V",
+      "group": "Игры",
+      "order": 137
+    },
+    {
+      "title": "Spore",
+      "group": "Игры",
+      "order": 138
+    },
+    {
+      "title": "Spiritfarer®: Farewell Edition",
+      "group": "Игры",
+      "order": 139
+    },
+    {
+      "title": "Hi-Fi RUSH",
+      "group": "Игры",
+      "order": 140
+    },
+    {
+      "title": "Snufkin: Melody of Moominvalley",
+      "group": "Игры",
+      "order": 141
+    },
+    {
+      "title": "Moomintroll: Winter's Warmth",
+      "group": "Игры",
+      "order": 142
+    },
+    {
+      "title": "Moomin: Midsummer Madness",
+      "group": "Игры",
+      "order": 143
+    },
+    {
+      "title": "Kingdom Come: Deliverance",
+      "group": "Игры",
+      "order": 144
+    },
+    {
+      "title": "Sifu",
+      "group": "Игры",
+      "order": 145
+    },
+    {
+      "title": "Ghostrunner",
+      "group": "Игры",
+      "order": 146
+    },
+    {
+      "title": "DOOM Eternal",
+      "group": "Игры",
+      "order": 147
+    },
+    {
+      "title": "Workers & Resources: Soviet Republic",
+      "group": "Игры",
+      "order": 148
+    },
+    {
+      "title": "ArtCraft Launcher",
+      "group": "Графика и 3D",
+      "order": 149
+    },
+    {
+      "title": "Bitwarden",
+      "group": "",
+      "order": 150
+    },
+    {
+      "title": "Unity 6000.6.0f1",
+      "group": "Разработка",
+      "order": 151
+    },
+    {
+      "title": "Яндекс Диск",
+      "group": "Медиа и повседневное",
+      "order": 152
+    },
+    {
+      "title": "Yandex",
+      "group": "Медиа и повседневное",
+      "order": 153
+    },
+    {
+      "title": "PowerShell chezmoi",
+      "group": "Автоматизация",
+      "order": 154
+    },
+    {
+      "title": "IDLE (Python 3.14 64-bit)",
+      "group": "Разработка",
+      "order": 155
+    },
+    {
+      "title": "Python 3.14 (64-bit)",
+      "group": "Разработка",
+      "order": 156
+    },
+    {
+      "title": "Python 3.14 Module Docs (64-bit)",
+      "group": "Служебное",
+      "order": 157
+    },
+    {
+      "title": "µTorrent Classic",
+      "group": "Медиа и повседневное",
+      "order": 158
+    },
+    {
+      "title": "AnycubicPhotonWorkshop",
+      "group": "Мастерская",
+      "order": 159
+    },
+    {
+      "title": "KiCad 10",
+      "group": "Мастерская",
+      "order": 160
+    },
+    {
+      "title": "PrusaSlicer",
+      "group": "Мастерская",
+      "order": 161
+    },
+    {
+      "title": "Vial 0.7.5 Portable",
+      "group": "Клавиатуры и устройства",
+      "order": 162
+    },
+    {
+      "title": "LightCraft",
+      "group": "Графика и 3D",
+      "order": 163
+    },
+    {
+      "title": "Garmin Express",
+      "group": "Клавиатуры и устройства",
+      "order": 164
+    },
+    {
+      "title": "The Lord of the Rings: Journeys in Middle-earth",
+      "group": "Игры",
+      "order": 165
+    },
+    {
+      "title": "арсений - Chrome",
+      "group": "Медиа и повседневное",
+      "order": 166
+    },
+    {
+      "title": "Debuggable Package Manager",
+      "group": "Служебное",
+      "order": 167
+    },
+    {
+      "title": "x64 Native Tools Command Prompt for VS",
+      "group": "Разработка",
+      "order": 168
+    },
+    {
+      "title": "x64_x86 Cross Tools Command Prompt for VS",
+      "group": "Разработка",
+      "order": 169
+    },
+    {
+      "title": "x86 Native Tools Command Prompt for VS",
+      "group": "Разработка",
+      "order": 170
+    },
+    {
+      "title": "x86_x64 Cross Tools Command Prompt for VS",
+      "group": "Разработка",
+      "order": 171
+    },
+    {
+      "title": "Visual Studio Installer",
+      "group": "Служебное",
+      "order": 172
+    },
+    {
+      "title": "Visual Studio",
+      "group": "Разработка",
+      "order": 173
+    },
+    {
+      "title": "Developer Command Prompt for VS",
+      "group": "Разработка",
+      "order": 174
+    },
+    {
+      "title": "Developer PowerShell for VS",
+      "group": "Разработка",
+      "order": 175
+    },
+    {
+      "title": "Cage",
+      "group": "",
+      "order": 176
+    },
+    {
+      "title": "AI Development",
+      "group": "Автоматизация",
+      "order": 177
     },
     {
       "title": "Start Tor Browser",
       "group": "Система и сеть",
-      "order": 301
+      "order": 178
+    },
+    {
+      "title": "Код входа Multica",
+      "group": "Автоматизация",
+      "order": 179
+    },
+    {
+      "title": "UniGetUI - Центр обновлений",
+      "group": "",
+      "order": 180
+    },
+    {
+      "title": "Serein",
+      "group": "",
+      "order": 181
+    },
+    {
+      "title": "Files",
+      "group": "",
+      "order": 182
+    },
+    {
+      "title": "CLIP STUDIO",
+      "group": "Графика и 3D",
+      "order": 183
+    },
+    {
+      "title": "Manor Lords",
+      "group": "Игры",
+      "order": 184
+    },
+    {
+      "title": "Papers, Please",
+      "group": "Игры",
+      "order": 185
+    },
+    {
+      "title": "Potion Craft",
+      "group": "Игры",
+      "order": 186
+    },
+    {
+      "title": "SeleZen Games Launcher",
+      "group": "Игры",
+      "order": 187
+    },
+    {
+      "title": "The Lord of the Rings Journeys in Middle-earth",
+      "group": "Игры",
+      "order": 188
+    },
+    {
+      "title": "Ubisoft Connect",
+      "group": "Игры",
+      "order": 189
+    },
+    {
+      "title": "VALORANT",
+      "group": "Игры",
+      "order": 190
+    },
+    {
+      "title": "Запустить Civilization VI",
+      "group": "Игры",
+      "order": 191
+    },
+    {
+      "title": "Запустить Civilization VI DX12",
+      "group": "Игры",
+      "order": 192
+    },
+    {
+      "title": "Запустить Factorio",
+      "group": "Игры",
+      "order": 193
+    },
+    {
+      "title": "Запустить IXION",
+      "group": "Игры",
+      "order": 194
+    },
+    {
+      "title": "Запустить Marvels Spider Man Miles Morales",
+      "group": "Игры",
+      "order": 195
+    },
+    {
+      "title": "Запустить PRAGMATA",
+      "group": "Игры",
+      "order": 196
+    },
+    {
+      "title": "Запустить STAR WARS Zero Company",
+      "group": "Игры",
+      "order": 197
+    },
+    {
+      "title": "Клиент Riot",
+      "group": "Игры",
+      "order": 198
+    },
+    {
+      "title": "Riot Client",
+      "group": "Игры",
+      "order": 199
+    },
+    {
+      "title": "AMD Software꞉ Adrenalin Edition",
+      "group": "Настройки",
+      "order": 200
+    },
+    {
+      "title": "NVIDIA App",
+      "group": "Настройки",
+      "order": 201
+    },
+    {
+      "title": "NVIDIA Control Panel",
+      "group": "Настройки",
+      "order": 202
+    },
+    {
+      "title": "Windhawk",
+      "group": "Настройки",
+      "order": 203
+    },
+    {
+      "title": "Выполнить",
+      "group": "Настройки",
+      "order": 204
+    },
+    {
+      "title": "Диспетчер задач",
+      "group": "Настройки",
+      "order": 205
+    },
+    {
+      "title": "Конфигурация системы",
+      "group": "Настройки",
+      "order": 206
+    },
+    {
+      "title": "Монитор брандмауэра Защитника Windows в режиме повышенной безопасности",
+      "group": "Настройки",
+      "order": 207
+    },
+    {
+      "title": "Монитор ресурсов",
+      "group": "Настройки",
+      "order": 208
+    },
+    {
+      "title": "Оптимизация дисков",
+      "group": "Настройки",
+      "order": 209
+    },
+    {
+      "title": "Очистка диска",
+      "group": "Настройки",
+      "order": 210
+    },
+    {
+      "title": "Панель управления",
+      "group": "Настройки",
+      "order": 211
+    },
+    {
+      "title": "Планировщик задач",
+      "group": "Настройки",
+      "order": 212
+    },
+    {
+      "title": "Просмотр событий",
+      "group": "Настройки",
+      "order": 213
+    },
+    {
+      "title": "Редактор реестра",
+      "group": "Настройки",
+      "order": 214
+    },
+    {
+      "title": "Сведения о системе",
+      "group": "Настройки",
+      "order": 215
+    },
+    {
+      "title": "Службы",
+      "group": "Настройки",
+      "order": 216
+    },
+    {
+      "title": "Управление компьютером",
+      "group": "Настройки",
+      "order": 217
+    },
+    {
+      "title": "Component Services",
+      "group": "Настройки",
+      "order": 218
+    },
+    {
+      "title": "Computer Management",
+      "group": "Настройки",
+      "order": 219
+    },
+    {
+      "title": "Control Panel",
+      "group": "Настройки",
+      "order": 220
+    },
+    {
+      "title": "DriverHub",
+      "group": "Настройки",
+      "order": 221
+    },
+    {
+      "title": "Event Viewer",
+      "group": "Настройки",
+      "order": 222
+    },
+    {
+      "title": "Performance Monitor",
+      "group": "Настройки",
+      "order": 223
+    },
+    {
+      "title": "Print Management",
+      "group": "Настройки",
+      "order": 224
+    },
+    {
+      "title": "Run",
+      "group": "Настройки",
+      "order": 225
+    },
+    {
+      "title": "Security Configuration Management",
+      "group": "Настройки",
+      "order": 226
+    },
+    {
+      "title": "services",
+      "group": "Настройки",
+      "order": 227
+    },
+    {
+      "title": "Task Scheduler",
+      "group": "Настройки",
+      "order": 228
+    },
+    {
+      "title": "Windows Defender Firewall with Advanced Security",
+      "group": "Настройки",
+      "order": 229
+    },
+    {
+      "title": "Автоматические субтитры",
+      "group": "Настройки",
+      "order": 230
+    },
+    {
+      "title": "Голосовой доступ",
+      "group": "Настройки",
+      "order": 231
+    },
+    {
+      "title": "Диск восстановления",
+      "group": "Настройки",
+      "order": 232
+    },
+    {
+      "title": "Инициатор iSCSI",
+      "group": "Настройки",
+      "order": 233
+    },
+    {
+      "title": "Инструменты Windows",
+      "group": "Настройки",
+      "order": 234
+    },
+    {
+      "title": "Источники данных ODBC (32-разрядная версия)",
+      "group": "Настройки",
+      "order": 235
+    },
+    {
+      "title": "Источники данных ODBC (64-разрядная версия)",
+      "group": "Настройки",
+      "order": 236
+    },
+    {
+      "title": "Локальная политика безопасности",
+      "group": "Настройки",
+      "order": 237
+    },
+    {
+      "title": "Системный монитор",
+      "group": "Настройки",
+      "order": 238
+    },
+    {
+      "title": "Службы компонентов",
+      "group": "Настройки",
+      "order": 239
+    },
+    {
+      "title": "Средство записи действий",
+      "group": "Настройки",
+      "order": 240
+    },
+    {
+      "title": "Средство проверки памяти Windows",
+      "group": "Настройки",
+      "order": 241
+    },
+    {
+      "title": "Управление печатью",
+      "group": "Настройки",
+      "order": 242
+    },
+    {
+      "title": "Экранная клавиатура",
+      "group": "Настройки",
+      "order": 243
+    },
+    {
+      "title": "Экранная лупа",
+      "group": "Настройки",
+      "order": 244
+    },
+    {
+      "title": "Экранный диктор",
+      "group": "Настройки",
+      "order": 245
+    },
+    {
+      "title": "Canon Print Assistant",
+      "group": "Клавиатуры и устройства",
+      "order": 246
+    },
+    {
+      "title": "Microsoft Keyboard Layout Creator 1.4",
+      "group": "Клавиатуры и устройства",
+      "order": 247
+    },
+    {
+      "title": "QMK MSYS",
+      "group": "Клавиатуры и устройства",
+      "order": 248
+    },
+    {
+      "title": "senyatyl-firmware (22)",
+      "group": "Клавиатуры и устройства",
+      "order": 249
+    },
+    {
+      "title": "balenaEtcher",
+      "group": "Мастерская",
+      "order": 250
+    },
+    {
+      "title": "Calculator Tools 10.0",
+      "group": "Мастерская",
+      "order": 251
+    },
+    {
+      "title": "Drawing Sheet Editor 10.0",
+      "group": "Мастерская",
+      "order": 252
+    },
+    {
+      "title": "Gerber Viewer 10.0",
+      "group": "Мастерская",
+      "order": 253
+    },
+    {
+      "title": "Image Converter 10.0",
+      "group": "Мастерская",
+      "order": 254
+    },
+    {
+      "title": "KiCad 10.0",
+      "group": "Мастерская",
+      "order": 255
+    },
+    {
+      "title": "KiCad 10.0 Command Prompt",
+      "group": "Мастерская",
+      "order": 256
+    },
+    {
+      "title": "PCB Editor 10.0 (standalone)",
+      "group": "Мастерская",
+      "order": 257
+    },
+    {
+      "title": "Schematic Editor 10.0 (standalone)",
+      "group": "Мастерская",
+      "order": 258
+    },
+    {
+      "title": "SD Card Formatter",
+      "group": "Мастерская",
+      "order": 259
+    },
+    {
+      "title": "Microsoft 365 Copilot",
+      "group": "Медиа и повседневное",
+      "order": 260
+    },
+    {
+      "title": "Microsoft Teams (personal)",
+      "group": "Медиа и повседневное",
+      "order": 261
+    },
+    {
+      "title": "µTorrent",
+      "group": "Медиа и повседневное",
+      "order": 262
+    },
+    {
+      "title": "Заметки в Яндекс.Диске",
+      "group": "Медиа и повседневное",
+      "order": 263
+    },
+    {
+      "title": "Календарь",
+      "group": "Медиа и повседневное",
+      "order": 264
+    },
+    {
+      "title": "Карты",
+      "group": "Медиа и повседневное",
+      "order": 265
+    },
+    {
+      "title": "Кино и ТВ",
+      "group": "Медиа и повседневное",
+      "order": 266
+    },
+    {
+      "title": "Почта",
+      "group": "Медиа и повседневное",
+      "order": 267
+    },
+    {
+      "title": "Скриншоты в Яндекс.Диске",
+      "group": "Медиа и повседневное",
+      "order": 268
+    },
+    {
+      "title": "Фотографии",
+      "group": "Медиа и повседневное",
+      "order": 269
+    },
+    {
+      "title": "Яндекс.Диск",
+      "group": "Медиа и повседневное",
+      "order": 270
+    },
+    {
+      "title": "Ahk2Exe",
+      "group": "Автоматизация",
+      "order": 271
+    },
+    {
+      "title": "IDLE (Python 3.14)",
+      "group": "Разработка",
+      "order": 272
+    },
+    {
+      "title": "Python 3.14",
+      "group": "Разработка",
+      "order": 273
+    },
+    {
+      "title": "Windows PowerShell",
+      "group": "Разработка",
+      "order": 274
+    },
+    {
+      "title": "Командная строка",
+      "group": "Разработка",
+      "order": 275
+    },
+    {
+      "title": "Windows PowerShell (x86)",
+      "group": "Разработка",
+      "order": 276
+    },
+    {
+      "title": "CrystalMark Retro Aoi Edition",
+      "group": "Система и сеть",
+      "order": 277
+    },
+    {
+      "title": "Pageant",
+      "group": "Система и сеть",
+      "order": 278
+    },
+    {
+      "title": "PSFTP",
+      "group": "Система и сеть",
+      "order": 279
+    },
+    {
+      "title": "PuTTYgen",
+      "group": "Система и сеть",
+      "order": 280
+    },
+    {
+      "title": "Rufus",
+      "group": "Система и сеть",
+      "order": 281
+    },
+    {
+      "title": "Проводник",
+      "group": "Система и сеть",
+      "order": 282
     },
     {
       "title": "Яндекс Браузер с Алисой AI",
       "group": "Система и сеть",
+      "order": 283
+    },
+    {
+      "title": "Application Verifier (WOW)",
+      "group": "Служебное",
+      "order": 284
+    },
+    {
+      "title": "Application Verifier (X64)",
+      "group": "Служебное",
+      "order": 285
+    },
+    {
+      "title": "Developer Command Prompt for VS 2019",
+      "group": "Служебное",
+      "order": 286
+    },
+    {
+      "title": "Developer Command Prompt for VS 2022",
+      "group": "Служебное",
+      "order": 287
+    },
+    {
+      "title": "Developer PowerShell for VS 2019",
+      "group": "Служебное",
+      "order": 288
+    },
+    {
+      "title": "Developer PowerShell for VS 2022",
+      "group": "Служебное",
+      "order": 289
+    },
+    {
+      "title": "Node.js command prompt",
+      "group": "Служебное",
+      "order": 290
+    },
+    {
+      "title": "Tools for Desktop Apps",
+      "group": "Служебное",
+      "order": 291
+    },
+    {
+      "title": "Tools for UWP Apps",
+      "group": "Служебное",
+      "order": 292
+    },
+    {
+      "title": "Windows App Cert Kit",
+      "group": "Служебное",
+      "order": 293
+    },
+    {
+      "title": "Windows PowerShell ISE",
+      "group": "Служебное",
+      "order": 294
+    },
+    {
+      "title": "Windows Software Development Kit",
+      "group": "Служебное",
+      "order": 295
+    },
+    {
+      "title": "x64 Native Tools Command Prompt for VS 2019",
+      "group": "Служебное",
+      "order": 296
+    },
+    {
+      "title": "x64 Native Tools Command Prompt for VS 2022",
+      "group": "Служебное",
+      "order": 297
+    },
+    {
+      "title": "x64_x86 Cross Tools Command Prompt for VS 2019",
+      "group": "Служебное",
+      "order": 298
+    },
+    {
+      "title": "x64_x86 Cross Tools Command Prompt for VS 2022",
+      "group": "Служебное",
+      "order": 299
+    },
+    {
+      "title": "x86 Native Tools Command Prompt for VS 2019",
+      "group": "Служебное",
+      "order": 300
+    },
+    {
+      "title": "x86 Native Tools Command Prompt for VS 2022",
+      "group": "Служебное",
+      "order": 301
+    },
+    {
+      "title": "x86_x64 Cross Tools Command Prompt for VS 2019",
+      "group": "Служебное",
       "order": 302
+    },
+    {
+      "title": "x86_x64 Cross Tools Command Prompt for VS 2022",
+      "group": "Служебное",
+      "order": 303
+    },
+    {
+      "title": "7-Zip Help",
+      "group": "Служебное",
+      "order": 304
+    },
+    {
+      "title": "Calendar",
+      "group": "Служебное",
+      "order": 305
+    },
+    {
+      "title": "Contact Source IT",
+      "group": "Служебное",
+      "order": 306
+    },
+    {
+      "title": "Documentation for Desktop Apps",
+      "group": "Служебное",
+      "order": 307
+    },
+    {
+      "title": "Documentation for UWP Apps",
+      "group": "Служебное",
+      "order": 308
+    },
+    {
+      "title": "Download Free trial of M3 Multimedia Manager",
+      "group": "Служебное",
+      "order": 309
+    },
+    {
+      "title": "EA Updater",
+      "group": "Служебное",
+      "order": 310
+    },
+    {
+      "title": "File Explorer",
+      "group": "Служебное",
+      "order": 311
+    },
+    {
+      "title": "FreeCAD Website",
+      "group": "Служебное",
+      "order": 312
+    },
+    {
+      "title": "FreeCAD Wiki",
+      "group": "Служебное",
+      "order": 313
+    },
+    {
+      "title": "Git FAQs (Frequently Asked Questions)",
+      "group": "Служебное",
+      "order": 314
+    },
+    {
+      "title": "Glide",
+      "group": "Служебное",
+      "order": 315
+    },
+    {
+      "title": "Glide Private Browsing",
+      "group": "Служебное",
+      "order": 316
+    },
+    {
+      "title": "Homepage",
+      "group": "Служебное",
+      "order": 317
+    },
+    {
+      "title": "Install Additional Tools for Node.js",
+      "group": "Служебное",
+      "order": 318
+    },
+    {
+      "title": "Microsoft Support and Recovery Assistant",
+      "group": "Служебное",
+      "order": 319
+    },
+    {
+      "title": "Node.js documentation",
+      "group": "Служебное",
+      "order": 320
+    },
+    {
+      "title": "Node.js website",
+      "group": "Служебное",
+      "order": 321
+    },
+    {
+      "title": "OVGorskiy.ru",
+      "group": "Служебное",
+      "order": 322
+    },
+    {
+      "title": "People",
+      "group": "Служебное",
+      "order": 323
+    },
+    {
+      "title": "Power Automate Troubleshooter",
+      "group": "Служебное",
+      "order": 324
+    },
+    {
+      "title": "Prusa3D Github",
+      "group": "Служебное",
+      "order": 325
+    },
+    {
+      "title": "Purchase Pics Print",
+      "group": "Служебное",
+      "order": 326
+    },
+    {
+      "title": "PuTTY Manual",
+      "group": "Служебное",
+      "order": 327
+    },
+    {
+      "title": "PuTTY Web Site",
+      "group": "Служебное",
+      "order": 328
+    },
+    {
+      "title": "PyDoc (Python 3.14)",
+      "group": "Служебное",
+      "order": 329
+    },
+    {
+      "title": "Python 3.12 Manuals (64-bit)",
+      "group": "Служебное",
+      "order": 330
+    },
+    {
+      "title": "Python 3.14 Manuals",
+      "group": "Служебное",
+      "order": 331
+    },
+    {
+      "title": "Python 3.14 Online Documentation",
+      "group": "Служебное",
+      "order": 332
+    },
+    {
+      "title": "Python install manager",
+      "group": "Служебное",
+      "order": 333
+    },
+    {
+      "title": "Sample Desktop Apps",
+      "group": "Служебное",
+      "order": 334
+    },
+    {
+      "title": "Sample UWP Apps",
+      "group": "Служебное",
+      "order": 335
+    },
+    {
+      "title": "Source IT Website",
+      "group": "Служебное",
+      "order": 336
+    },
+    {
+      "title": "Steam Support Center",
+      "group": "Служебное",
+      "order": 337
+    },
+    {
+      "title": "Support",
+      "group": "Служебное",
+      "order": 338
+    },
+    {
+      "title": "uTorrentClients",
+      "group": "Служебное",
+      "order": 339
+    },
+    {
+      "title": "Website",
+      "group": "Служебное",
+      "order": 340
+    },
+    {
+      "title": "Win32DiskImager on the Web",
+      "group": "Служебное",
+      "order": 341
+    },
+    {
+      "title": "Windows Fax and Scan",
+      "group": "Служебное",
+      "order": 342
+    },
+    {
+      "title": "Windows PowerShell ISE (x86)",
+      "group": "Служебное",
+      "order": 343
+    },
+    {
+      "title": "Windows PowerShell ISE (x86) (1)",
+      "group": "Служебное",
+      "order": 344
+    },
+    {
+      "title": "Деинсталлировать Civilization VI",
+      "group": "Служебное",
+      "order": 345
+    },
+    {
+      "title": "Деинсталлировать Factorio",
+      "group": "Служебное",
+      "order": 346
+    },
+    {
+      "title": "Деинсталлировать IXION",
+      "group": "Служебное",
+      "order": 347
+    },
+    {
+      "title": "Деинсталлировать Marvels Spider Man Miles Morales",
+      "group": "Служебное",
+      "order": 348
+    },
+    {
+      "title": "Деинсталлировать PRAGMATA",
+      "group": "Служебное",
+      "order": 349
+    },
+    {
+      "title": "Деинсталлировать STAR WARS Zero Company",
+      "group": "Служебное",
+      "order": 350
+    },
+    {
+      "title": "Деинсталлировать Telegram",
+      "group": "Служебное",
+      "order": 351
+    },
+    {
+      "title": "Деинсталлировать WizTree",
+      "group": "Служебное",
+      "order": 352
+    },
+    {
+      "title": "Документация AIDA64 Extreme",
+      "group": "Служебное",
+      "order": 353
+    },
+    {
+      "title": "Новости",
+      "group": "Служебное",
+      "order": 354
+    },
+    {
+      "title": "Новости в последней версии",
+      "group": "Служебное",
+      "order": 355
+    },
+    {
+      "title": "Руководство по консольной версии RAR",
+      "group": "Служебное",
+      "order": 356
+    },
+    {
+      "title": "Сайт AIDA64 Extreme в Интернете",
+      "group": "Служебное",
+      "order": 357
+    },
+    {
+      "title": "Таблица символов",
+      "group": "Служебное",
+      "order": 358
+    },
+    {
+      "title": "Техническая поддержка Microsoft Support and Recovery Assistant",
+      "group": "Служебное",
+      "order": 359
+    },
+    {
+      "title": "Удалить Papers, Please",
+      "group": "Служебное",
+      "order": 360
+    },
+    {
+      "title": "Факсы и сканирование",
+      "group": "Служебное",
+      "order": 361
+    },
+    {
+      "title": "Prusa Slicer",
+      "group": "Мастерская",
+      "order": 362
+    },
+    {
+      "title": "Clair Obscur Expedition 33",
+      "group": "Игры",
+      "order": 363
+    },
+    {
+      "title": "Cyberpunk 2077",
+      "group": "Игры",
+      "order": 364
+    },
+    {
+      "title": "Data Link App",
+      "group": "Автоматизация",
+      "order": 365
+    },
+    {
+      "title": "Corsair Cove",
+      "group": "Игры",
+      "order": 366
+    },
+    {
+      "title": "Battlefield™ 6",
+      "group": "Игры",
+      "order": 367
+    },
+    {
+      "title": "Age of Wonders 4",
+      "group": "Игры",
+      "order": 368
+    },
+    {
+      "title": "Stronghold Crusader Definitive Edition",
+      "group": "Игры",
+      "order": 369
+    },
+    {
+      "title": "Check Unity",
+      "group": "Автоматизация",
+      "order": 370
+    },
+    {
+      "title": "Start Codex and Unity",
+      "group": "Автоматизация",
+      "order": 371
+    },
+    {
+      "title": "AmneziaVPN (RustDesk)",
+      "group": "Служебное",
+      "order": 372
+    },
+    {
+      "title": "Telegram (RustDesk)",
+      "group": "Служебное",
+      "order": 373
+    },
+    {
+      "title": "WezTerm (RustDesk)",
+      "group": "Служебное",
+      "order": 374
+    },
+    {
+      "title": "Node.js",
+      "group": "Разработка",
+      "order": 375
+    },
+    {
+      "title": "Photoshop 2025 (SSD)",
+      "group": "Графика и 3D",
+      "order": 376
+    },
+    {
+      "title": "ArtCraft",
+      "group": "Графика и 3D",
+      "order": 377
+    },
+    {
+      "title": "PhotoCraft",
+      "group": "Графика и 3D",
+      "order": 378
+    },
+    {
+      "title": "SolidCraft",
+      "group": "Мастерская",
+      "order": 379
+    },
+    {
+      "title": "VectorCraft",
+      "group": "Графика и 3D",
+      "order": 380
+    },
+    {
+      "title": "Adobe Photoshop 2026",
+      "group": "Графика и 3D",
+      "order": 381
+    },
+    {
+      "title": "FilmCraft",
+      "group": "",
+      "order": 382
     }
   ]
 }

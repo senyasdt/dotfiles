@@ -1,0 +1,16 @@
+{
+  "Winget": false,
+  "Scoop": false,
+  "MicrosoftStore": false,
+  "Pip": true,
+  "Npm": true,
+  "Chocolatey": true,
+  "PowerShell": true,
+  "PowerShell7": true,
+  "Cargo": true,
+  "vcpkg": true,
+  "Bun": true,
+  "Uv": true,
+  ".NET Tool": true,
+  "Installer": false
+}

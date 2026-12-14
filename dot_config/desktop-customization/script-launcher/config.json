@@ -1,5 +1,5 @@
 {
-  "defaultInterpreter": "%ProgramFiles%\\AutoHotkey\\v2\\AutoHotkey64.exe",
+  "defaultInterpreter": "%LOCALAPPDATA%\\Programs\\AutoHotkey\\v2\\AutoHotkey64.exe",
   "pollIntervalMs": 1000,
   "resumeDelaySeconds": 15,
   "groups": {

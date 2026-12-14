@@ -3,6 +3,7 @@ param(
     [ValidateSet('none','yasb')][string]$Bar='none',
     [ValidateSet('classic','catppuccin')][string]$Theme='classic',
     [switch]$Plan,
+    [switch]$HomePC,
     [string[]]$OnlyPackages=@(),
     [string]$DockerInstallerPath
 )
@@ -35,13 +36,15 @@ function Install-Scoop {
     Write-Step "Installing Scoop"
     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
     Invoke-RestMethod -Uri "https://get.scoop.sh" | Invoke-Expression
+    $env:Path="$HOME\scoop\shims;"+$env:Path
+    if(!(Test-Command scoop)){throw 'Scoop bootstrap failed'}
 }
 
 function Install-ScoopPackage {
     param([Parameter(Mandatory = $true)][string]$Package)
 
-    $installed = scoop list $Package 2>$null
-    if ($LASTEXITCODE -eq 0 -and $installed) {
+    $scoopRoot=if($env:SCOOP){$env:SCOOP}else{"$HOME/scoop"}
+    if (Test-Path -LiteralPath "$scoopRoot/apps/$Package/current") {
         return
     }
 
@@ -75,7 +78,13 @@ function Install-WingetPackage {
     }
 
     Write-Step "Installing WinGet package $Id"
-    winget install --id $Id --exact --accept-source-agreements --accept-package-agreements
+    $pin=@()
+    if($Theme -eq 'catppuccin' -and $Id -eq 'AmN.yasb'){$pin=@('--version','2.0.9')}
+    winget install --id $Id --exact --accept-source-agreements --accept-package-agreements @pin
+    if($LASTEXITCODE -notin @(0,3010) -and $pin.Count){
+        Write-Warning 'YASB 2.0.9 unavailable; checking current WinGet version. Explorer grouping may be unavailable.'
+        winget install --id $Id --exact --accept-source-agreements --accept-package-agreements
+    }
     if($LASTEXITCODE -notin @(0,3010)){throw "WinGet failed: $Id ($LASTEXITCODE)"}
 }
 
@@ -127,7 +136,7 @@ $wingetPackages = @(
 if($activeProfiles -contains 'lite'){$scoopPackages=@('git','ripgrep','fd','fzf','bat','jq','chezmoi')}
 if($desktop){$scoopPackages+=@('komorebi','whkd','JetBrainsMono-NF')}else{$wingetPackages=@()}
 if($desktop -and $Bar -eq 'yasb'){$wingetPackages+='AmN.yasb'}
-if($Theme -eq 'catppuccin'){$wingetPackages=@($wingetPackages|Where-Object {$_ -ne 'Flow-Launcher.Flow-Launcher'})}
+if($desktop -and $Theme -eq 'catppuccin'){$wingetPackages+=@('Microsoft.DotNet.SDK.10','Python.Python.3.14')}
 
 if ($isFull) {
     $scoopPackages += "mise"
@@ -139,6 +148,11 @@ $powershellModules = @(
     "Terminal-Icons",
     "PSFzf"
 )
+if($HomePC){
+    # Git and chezmoi were installed by the bootstrap. Avoid duplicate shims.
+    $scoopPackages=@($scoopPackages|Where-Object {$_ -notin @('git','chezmoi','python')})
+    $wingetPackages=@($wingetPackages|Where-Object {$_ -notin @('Docker.DockerDesktop','JetBrains.IntelliJIDEA.Ultimate','Telegram.TelegramDesktop','Google.Chrome','Microsoft.PowerToys','Microsoft.VisualStudioCode')})
+}
 if($OnlyPackages.Count){
     $unknown=@($OnlyPackages|Where-Object {$_ -notin $wingetPackages})
     if($unknown.Count){throw "Packages are not in the selected profile's WinGet plan: $($unknown -join ', ')"}

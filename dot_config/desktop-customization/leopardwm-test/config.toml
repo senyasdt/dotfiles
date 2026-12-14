@@ -1,4 +1,4 @@
-# Primary LeopardWM 0.3.4 configuration; komorebi remains a separate fallback.
+# Primary LeopardWM 0.4.4 configuration; komorebi remains a separate fallback.
 [layout]
 gap = 8
 outer_gap_left = 8
@@ -23,6 +23,7 @@ tab_strip_inactive_text = "A6ADB8"
 tab_strip_opacity = 210
 
 [behavior]
+taskbar_buttons = "show_all"
 check_for_updates = false
 focus_follows_mouse = false
 floating_above_tiled = false
@@ -34,6 +35,7 @@ mouse_follows_focus = false
 fullscreen_follows_focus = false
 
 [hotkeys]
+"Ctrl+Alt+Shift+I" = "toggle_ignore"
 scroll_modifier = "Alt"
 "Alt+H" = "focus_left"
 "Alt+L" = "focus_right"

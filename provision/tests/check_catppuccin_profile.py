@@ -42,7 +42,8 @@ for theme in ['classic','catppuccin']:
         assert_layout_contract(classic)
         if args.schema:jsonschema.Draft202012Validator(schema).validate(classic)
     ignored=render('.chezmoiignore.tmpl').splitlines()
-    for name in ['.config/yasb/config.yaml','.config/yasb/styles.css','.config/autohotkey/mydockfinder-hotkeys.ahk']:
+    assert '.config/autohotkey/mydockfinder-hotkeys.ahk' not in ignored
+    for name in ['.config/yasb/config.yaml','.config/yasb/styles.css']:
         assert (name in ignored)==(theme=='catppuccin')
 order_checks=subprocess.run([sys.executable,str(profile/'launchpad-order/test_launchpad_order.py')],text=True,capture_output=True)
 if order_checks.returncode:raise RuntimeError(order_checks.stdout+order_checks.stderr)

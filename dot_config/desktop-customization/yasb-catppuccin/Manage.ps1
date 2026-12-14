@@ -1,4 +1,4 @@
-﻿param([ValidateSet('Build','Apply','Refresh','Start','Stop','RestoreCurrent','RestorePreDock','Status','ImportApps')][string]$Action='Status')
+param([ValidateSet('Build','Apply','Refresh','Start','Stop','RestoreCurrent','RestorePreDock','Status','ImportApps')][string]$Action='Status')
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
 $profileRoot=[Environment]::GetFolderPath('UserProfile')
@@ -6,6 +6,8 @@ $startup=[Environment]::GetFolderPath('Startup')
 $yasbRoot=Join-Path $profileRoot '.config\yasb'
 $bridge=Join-Path $root 'DesktopBridge.exe'
 $yasb=Join-Path $env:ProgramFiles 'YASB\yasb.exe'
+$groupedBar=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'YASB-Grouped-2.0.9\yasb.exe'
+if((Test-Path -LiteralPath $groupedBar) -and (Test-Path -LiteralPath $yasb) -and (Get-Item -LiteralPath $yasb).VersionInfo.FileVersion -eq '2.0.9.0'){$yasb=$groupedBar}
 $cli=Join-Path $env:ProgramFiles 'YASB\yasbc.exe'
 $settingsFile=Join-Path $root 'settings.json'
 $settings=if(Test-Path -LiteralPath $settingsFile){Get-Content -LiteralPath $settingsFile -Raw|ConvertFrom-Json}else{[pscustomobject]@{}}
@@ -222,7 +224,15 @@ if($Action -eq 'Apply'){
         if(!(Test-Path -LiteralPath (Join-Path $startup 'Desktop Session.lnk')) -and -not $scheduledSession){$shell=New-Object -ComObject WScript.Shell;$lnk=$shell.CreateShortcut((Join-Path $startup 'YASB Catppuccin.lnk'));$lnk.TargetPath=Join-Path $env:WINDIR 'System32\wscript.exe';$lnk.Arguments='"'+(Join-Path $root 'Start.vbs')+'"';$lnk.WorkingDirectory=$root;$lnk.Description='YASB Catppuccin and smart dock';$lnk.Save()}
         $shell=New-Object -ComObject WScript.Shell
         Theme-Environment 'catppuccin';Mode 'catppuccin';Ensure-Launcher;Start-Profile;Restart-WinHelper
-        Start-Sleep -Seconds 5
+        # A cold first launch may take longer than five seconds on a restored profile.
+        $until=[DateTime]::UtcNow.AddSeconds(60)
+        do {
+            Start-Sleep -Seconds 2
+            $statusFile=Join-Path $root 'runtime\dock-status.json'
+            if(Test-Path -LiteralPath $statusFile){
+                try{$probe=Get-Content -LiteralPath $statusFile -Raw|ConvertFrom-Json;if($probe.docks -ge 1){break}}catch{}
+            }
+        }while([DateTime]::UtcNow -lt $until)
         if(!(Owned-Processes 'yasb' $yasb).Count -or !(Owned-Processes 'DesktopBridge' $bridge).Count){throw 'Profile health check failed'}
         $dockState=Get-Content -LiteralPath (Join-Path $root 'runtime\dock-status.json') -Raw|ConvertFrom-Json
         if($dockState.docks -lt 1){throw 'YASB did not create its dock. Complete first-run/font setup and retry Apply.'}

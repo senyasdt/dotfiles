@@ -3,16 +3,17 @@
 #UseHook true
 if A_Args.Length && A_Args[1] = "--check"
     ExitApp
-; Alt+F12 is registered by YASB itself. Other F-key assignments are untouched.
-; Only a solitary Win tap is redirected. Win+E and all other chords stay native.
 InstallMouseHook()
-#HotIf ProcessExist("yasb.exe")
-~LWin::LaunchpadWinTap("LWin")
-~RWin::LaunchpadWinTap("RWin")
-#HotIf
-LaunchpadWinTap(keyName) {
+~LWin::FlowTap("LWin")
+~RWin::FlowTap("RWin")
+FlowTap(keyName) {
     Send "{Blind}{vkE8}"
     KeyWait keyName
-    if A_PriorKey = keyName && ProcessExist("yasb.exe")
-        Send "!{F12}"
+    if A_PriorKey != keyName || GetKeyState("Ctrl","P") || GetKeyState("Alt","P") || GetKeyState("Shift","P")
+        return
+    SetTitleMatchMode 3
+    if WinActive("Flow Launcher ahk_exe Flow.Launcher.exe")
+        Send "{Esc}"
+    else
+        Run EnvGet("LOCALAPPDATA") "\FlowLauncher\Flow.Launcher.exe"
 }
