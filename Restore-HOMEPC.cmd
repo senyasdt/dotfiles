@@ -15,9 +15,8 @@ for %%p in (git.exe pwsh.exe chezmoi.exe) do where %%p >nul 2>&1 || goto fail
 set "src=%USERPROFILE%\.local\share\chezmoi"
 if not exist "%src%\.git" git clone --branch master https://github.com/senyasdt/dotfiles.git "%src%" || goto fail
 if not exist "%src%\.git" goto fail
-git -C "%src%" remote get-url origin | findstr /x /i /l /c:"https://github.com/senyasdt/dotfiles.git" /c:"git@github.com:senyasdt/dotfiles.git" >nul || goto fail
-git -C "%src%" branch --show-current | findstr /x master >nul || goto fail
-git -C "%src%" status --porcelain | findstr . >nul && (echo Review local edits before setup. & goto fail)
+pwsh.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $url=git -C $env:src remote get-url origin; if($LASTEXITCODE -or $url -notin 'https://github.com/senyasdt/dotfiles.git','git@github.com:senyasdt/dotfiles.git'){throw 'Unexpected origin'}; $branch=git -C $env:src branch --show-current; if($LASTEXITCODE -or $branch -ne 'master'){throw 'Expected master'}; $dirty=git -C $env:src status --porcelain; if($LASTEXITCODE -or $dirty){throw 'Review local edits before setup'}"
+if errorlevel 1 goto fail
 pwsh.exe -NoProfile -ExecutionPolicy RemoteSigned -File "%src%\provision\windows\HomePC.ps1" -Apply
 if errorlevel 1 goto fail
 echo Check HOMEPC.md for remaining manual steps. Sign out and back in.
