@@ -85,7 +85,7 @@ function New-IdleCheck($base){
  if($t.Actions.Execute -ne $exe -or $t.Actions.Arguments -ne $arguments -or $t.Actions.WorkingDirectory -ne $base -or $t.Triggers.Repetition.Interval -ne 'PT30M' -or $t.Principal.RunLevel -ne 'Limited' -or $t.State -eq 'Disabled'){throw "Check $name"}
 }
 if(!$Apply -and !$Stage){
- [pscustomobject]@{Core=$core;Extra=$apps;Docker='per-user';HID=$HidRoot;Manual="$PSScriptRoot/HOMEPC.md"}|ConvertTo-Json -Depth 6
+ [pscustomobject]@{Core=$core;Extra=$apps;Docker='per-user';Baku='CLI + Codex skill';HID=$HidRoot;Manual="$PSScriptRoot/HOMEPC.md"}|ConvertTo-Json -Depth 6
  return
 }
 if($Stage){
@@ -151,6 +151,7 @@ foreach($source in 'winget','msstore'){
   }
  }
 }
+Invoke-Step Baku {& "$PSScriptRoot/Install-Baku.ps1" -Apply}
 Invoke-Step Docker {& "$PSScriptRoot/Install-DockerDesktop.ps1"}
 Write-Host "Report: $report"
 if($failed.Count){throw "Review failed steps: $($failed -join ', ')"}
